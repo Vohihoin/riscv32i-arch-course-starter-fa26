@@ -277,7 +277,7 @@ module cache (
         case (state)
 
             IDLE: begin
-                o_busy_reg = 1'b0;
+                o_busy_reg = 1'b0;  
                 case (1'b1)
 
                     (hit && i_req_ren): begin
