@@ -6,3 +6,13 @@ build/
 *.egg-info/
 __pycache__/
 *.pyc
+
+# ModelSim & Build Artifacts
+work/
+*.vcd
+*.wlf
+*.mpf
+*.cr.mti
+transcript
+sim.out
+*.bkp
