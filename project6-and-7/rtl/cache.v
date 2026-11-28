@@ -146,75 +146,76 @@ module cache (
 
     reg [1:0] rec_cnt;
 
-    integer i;
+    // Per-set valid/LRU: each generate copy owns exactly one set.
+    genvar i;
+    generate
+        for (i = 0; i < DEPTH; i = i + 1) begin : g_set
+            always @(posedge i_clk) begin
+                if (i_rst) begin
+                    valid[i] <= 2'b00;
+                    lru[i]   <= 1'b0;
+                end else if (set == i) begin
+                    if (update_lru_hit)
+                        lru[i] <= hit0 ? 1'b1 : 1'b0;
+
+                    if (update_lru_miss) begin
+                        lru[i] <= ~lru[i];
+                        valid[i][lru[i]] <= 1'b1;
+                    end
+
+                    if (load_tag)
+                        valid[i][lru[i]] <= 1'b0;
+                end
+            end
+        end
+    endgenerate
 
     always @(posedge i_clk) begin
-        if (i_rst) begin
-            // for (i = 0; i < DEPTH; i = i + 1) begin
-            //     valid[i] <= 2'b00;
-            //     lru[i] <= 1'b0;
-            // end
-        end else begin
-            if (update_lru_hit) begin
-                if (hit0) begin
-                    lru[set] <= 1'b1;
-                end else begin
-                    lru[set] <= 1'b0;
-                end
+        if (load_tag) begin
+            if (lru[set]) begin
+                tags1[set] <= tag;
+            end else begin
+                tags0[set] <= tag;
             end
-
-            if (update_lru_miss) begin
-                lru[set] <= ~lru[set];
-                valid[set][lru[set]] <= 1'b1;
+        end
+        
+        if (store_hit) begin
+            if (hit0) begin
+                datas0[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas0[set][word_bits][31:24], 
+                                            (i_req_mask[2]) ? i_req_wdata[23:16] : datas0[set][word_bits][23:16], 
+                                            (i_req_mask[1]) ? i_req_wdata[15:8] : datas0[set][word_bits][15:8], 
+                                            (i_req_mask[0]) ? i_req_wdata[7:0] : datas0[set][word_bits][7:0] 
+                                            };
+            end else begin
+                datas1[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas1[set][word_bits][31:24], 
+                                            (i_req_mask[2]) ? i_req_wdata[23:16] : datas1[set][word_bits][23:16], 
+                                            (i_req_mask[1]) ? i_req_wdata[15:8] : datas1[set][word_bits][15:8], 
+                                            (i_req_mask[0]) ? i_req_wdata[7:0] : datas1[set][word_bits][7:0] 
+                                            };
             end
-
-            if (load_tag) begin
-                valid[set][lru[set]] <= 1'b0;
-                if (lru[set] == 1'b0) begin
-                    tags0[set] <= tag;
-                end else begin
-                    tags1[set] <= tag;
-                end
-            end
-            
-            if (store_hit) begin
-                if (hit0) begin
-                    datas0[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas0[set][word_bits][31:24], 
-                                                (i_req_mask[2]) ? i_req_wdata[23:16] : datas0[set][word_bits][23:16], 
-                                                (i_req_mask[1]) ? i_req_wdata[15:8] : datas0[set][word_bits][15:8], 
-                                                (i_req_mask[0]) ? i_req_wdata[7:0] : datas0[set][word_bits][7:0] 
+        end
+        if (load_cache) begin
+            if (load_word) begin
+                if (i_req_wen_saved && word_bits == rec_cnt) begin
+                    if (lru[set] == 1'b0) begin
+                        datas0[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
+                                                (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
+                                                (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
+                                                (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
                                                 };
-                end else begin
-                    datas1[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas1[set][word_bits][31:24], 
-                                                (i_req_mask[2]) ? i_req_wdata[23:16] : datas1[set][word_bits][23:16], 
-                                                (i_req_mask[1]) ? i_req_wdata[15:8] : datas1[set][word_bits][15:8], 
-                                                (i_req_mask[0]) ? i_req_wdata[7:0] : datas1[set][word_bits][7:0] 
+                    end else begin
+                        datas1[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
+                                                (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
+                                                (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
+                                                (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
                                                 };
-                end
-            end
-            if (load_cache) begin
-                if (load_word) begin
-                    if (i_req_wen_saved && word_bits == rec_cnt) begin
-                        if (lru[set] == 1'b0) begin
-                            datas0[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
-                                                    (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
-                                                    (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
-                                                    (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                                    };
-                        end else begin
-                            datas1[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
-                                                    (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
-                                                    (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
-                                                    (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                                    };
-                        end
                     end
+                end
+                else begin
+                    if (lru[set] == 1'b0)
+                        datas0[set][rec_cnt] <= i_mem_rdata;
                     else begin
-                        if (lru[set] == 1'b0)
-                            datas0[set][rec_cnt] <= i_mem_rdata;
-                        else begin
-                            datas1[set][rec_cnt] <= i_mem_rdata;
-                        end
+                        datas1[set][rec_cnt] <= i_mem_rdata;
                     end
                 end
             end
