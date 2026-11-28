@@ -404,7 +404,6 @@ module cache (
 
                     1'b1: begin
                         o_mem_wen_reg = 1'b1;
-                        o_busy_reg = 1'b0;
                         next_state = IDLE;
                     end
 
