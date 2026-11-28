@@ -1,0 +1,473 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/ECE 551/HW05
+valign
+Z0 !s110 1795901711
+!i10b 1
+!s100 ;QDRCBMPl`nF]C?TdIZBN1
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I6?@K<9:h7A2c<IU<]fPMY0
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 dC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26
+Z4 w1794716407
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/align.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/align.v
+!i122 0
+L0 1 107
+Z5 OV;L;2020.1;71
+r1
+!s85 0
+31
+!s108 1795901710.000000
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/align.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/align.v|
+!i113 1
+Z6 o-work work
+Z7 tCvgOpt 0
+valu
+R0
+!i10b 1
+!s100 A7mPA2jZfo:bBjk;`8ceR3
+R1
+I8FczlPD;=ekD1eka@^CQb2
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu.v
+!i122 1
+L0 8 144
+R5
+r1
+!s85 0
+31
+Z8 !s108 1795901711.000000
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu.v|
+!i113 1
+R6
+R7
+valu_cntrl
+R0
+!i10b 1
+!s100 l1mELWJ8Qz^]g=9FcJ2e23
+R1
+I39FEMJ[c]WJ4U1iG88K7H0
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu_cntrl.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu_cntrl.v
+!i122 2
+L0 1 32
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu_cntrl.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/alu_cntrl.v|
+!i113 1
+R6
+R7
+vcache
+R0
+!i10b 1
+!s100 [ag8Z7J=;LjK8?1B;KfcU0
+R1
+IhaJz>m?f19e9QDTEICVBV3
+R2
+R3
+w1795900074
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/cache.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/cache.v
+!i122 3
+L0 3 389
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/cache.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/cache.v|
+!i113 1
+R6
+R7
+vcache_tb
+DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+!s110 1795902274
+!i10b 1
+!s100 ?aOi2BE^ed1EP4n_E8oW82
+R1
+ICzDHA==zHXk:zjG>1<Fnz1
+R2
+S1
+R3
+w1794513771
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/tb/cache_tb.sv
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/tb/cache_tb.sv
+!i122 19
+L0 1 228
+R5
+r1
+!s85 0
+31
+!s108 1795902273.000000
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/tb/cache_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/tb/cache_tb.sv|
+!i113 1
+o-work work -sv
+R7
+vcontrol
+R0
+!i10b 1
+!s100 LJBlmgQSbJTY2I_^dg=NW1
+R1
+I4fP7e54d3MK8@E?6HjSh<0
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/control.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/control.v
+!i122 4
+L0 1 155
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/control.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/control.v|
+!i113 1
+R6
+R7
+vdecode
+R0
+!i10b 1
+!s100 FE_E;z^THU_c=10I:FQiH1
+R1
+IK2bdlcjNP?nckBjBN=:Y_0
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/decode.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/decode.v
+!i122 5
+L0 1 104
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/decode.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/decode.v|
+!i113 1
+R6
+R7
+vdmtc
+R0
+!i10b 1
+!s100 A:BK^1_``P`YBPZzhDVD82
+R1
+I`T6471=6c^XcMAB8Tjn[?0
+R2
+R3
+Z9 w1795029997
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/dmtc.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/dmtc.v
+!i122 6
+L0 4 78
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/dmtc.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/dmtc.v|
+!i113 1
+R6
+R7
+vexecute
+R0
+!i10b 1
+!s100 9gFfZK;oU^IS8=jRE=c4C2
+R1
+I29ZH;kPNgJ0W<lW819IaN3
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/execute.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/execute.v
+!i122 7
+L0 3 113
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/execute.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/execute.v|
+!i113 1
+R6
+R7
+vfetch
+R0
+!i10b 1
+!s100 fIV_h6d>=0cE];@]BdKRX0
+R1
+IlVl]oajz`Y]IC01Q:f5E^2
+R2
+R3
+R9
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fetch.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fetch.v
+!i122 8
+L0 3 101
+R5
+r1
+!s85 0
+31
+R8
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fetch.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fetch.v|
+!i113 1
+R6
+R7
+vfhu
+Z10 !s110 1795901712
+!i10b 1
+!s100 1DfdXSG9XVei;B[2L7f?h2
+R1
+IC4Dg`O9Y@cI6hnQ?EZm@M0
+R2
+R3
+Z11 w1795496829
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fhu.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fhu.v
+!i122 9
+L0 1 66
+R5
+r1
+!s85 0
+31
+Z12 !s108 1795901712.000000
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fhu.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/fhu.v|
+!i113 1
+R6
+R7
+vformat_gen
+R10
+!i10b 1
+!s100 FH@T1PZVQ3kQaKo9LeB=[1
+R1
+I>m7C[L:7GDYDM0B5`8W321
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/format_gen.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/format_gen.v
+!i122 10
+L0 1 26
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/format_gen.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/format_gen.v|
+!i113 1
+R6
+R7
+vftc
+R10
+!i10b 1
+!s100 R>Bih=;49X@LQTB5IR8dX1
+R1
+IQhJGYAEHD;b>kkf:oN`L[3
+R2
+R3
+R11
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/ftc.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/ftc.v
+!i122 11
+L0 4 284
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/ftc.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/ftc.v|
+!i113 1
+R6
+R7
+vhart
+R10
+!i10b 1
+!s100 =6m_Z]72CD5T5^NW=E4kI2
+R1
+I7`3MlLhdXXF18`B9`edz03
+R2
+R3
+R11
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/hart.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/hart.v
+!i122 12
+L0 3 909
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/hart.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/hart.v|
+!i113 1
+R6
+R7
+vimm
+R10
+!i10b 1
+!s100 DPR<h@f^_TlzQ@zUQ2DEJ0
+R1
+Ij;`Ca`PGgFc@]Yo_lINoW0
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/imm.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/imm.v
+!i122 13
+L0 6 42
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/imm.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/imm.v|
+!i113 1
+R6
+R7
+vmem
+R10
+!i10b 1
+!s100 MzGl`0j]5PN0Hl3I@7HNL3
+R1
+IEDa57D5BUR=]nHBCFd5h?1
+R2
+R3
+R9
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/memory.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/memory.v
+!i122 14
+L0 3 95
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/memory.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/memory.v|
+!i113 1
+R6
+R7
+vmemory
+R10
+!i10b 1
+!s100 OLG9<oQ6Y2C3D;RRZI_FW1
+R1
+I70>12iB_5;lbSF<kK5JXg3
+R2
+R3
+w1794518532
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/tb_memory.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/tb_memory.v
+!i122 17
+L0 8 141
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/tb_memory.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/tb_memory.v|
+!i113 1
+R6
+R7
+vread_align
+R10
+!i10b 1
+!s100 l4<LdB]YcYb2FUkT[]JVH3
+R1
+IKMW6_0H@VRn3>AL8L6LHI0
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/read_align.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/read_align.v
+!i122 15
+L0 1 38
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/read_align.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/read_align.v|
+!i113 1
+R6
+R7
+vrf
+R10
+!i10b 1
+!s100 cjQa4[GKOfmi`T6dQBRNi2
+R1
+Iko3BKJ^5NYLJYQa=W7=3A0
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/rf.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/rf.v
+!i122 16
+L0 8 63
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/rf.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/rf.v|
+!i113 1
+R6
+R7
+vwriteback
+R10
+!i10b 1
+!s100 CZV?3E4ZN0z9IA>3naldc3
+R1
+IA;G>5R5W?7R7L[3hC?MYa1
+R2
+R3
+R4
+8C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/writeback.v
+FC:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/writeback.v
+!i122 18
+L0 3 31
+R5
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/writeback.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/rtl/writeback.v|
+!i113 1
+R6
+R7
