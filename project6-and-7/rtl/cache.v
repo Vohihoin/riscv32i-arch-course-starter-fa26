@@ -128,7 +128,7 @@ module cache (
     reg i_req_ren_saved;
     reg save_request;
 
-    always_ff @(posedge i_clk) begin
+    always @(posedge i_clk) begin
         if (i_rst) begin
             i_req_wen_saved <= 1'b0;
             i_req_ren_saved <= 1'b0;
@@ -146,7 +146,7 @@ module cache (
 
     reg [1:0] rec_cnt;
     
-    always_ff @(posedge i_clk) begin
+    always @(posedge i_clk) begin
 
         if (update_lru_hit) begin
             if (hit0) begin
@@ -207,11 +207,6 @@ module cache (
 
     assign o_busy = o_busy_reg;
     assign o_res_rdata = (hit0) ? datas0[set][word_bits] : datas1[set][word_bits];
-
-    // assign o_mem_addr = {i_req_addr[31:4], send_cnt[1:0], 2'b00};
-    // assign o_mem_ren = o_mem_ren_reg;
-    // assign o_mem_wen = o_mem_wen_reg;
-    // assign o_mem_wdata = i_req_wdata;
 
 
     // STATE MACHINE LOGIC ------------------------------------------------------------------------

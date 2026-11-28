@@ -1,0 +1,10 @@
+vsim -gui work.cache_tb
+# vsim -gui work.cache_tb 
+# Start time: 15:46:12 on Nov 28,2026
+# Loading sv_std.std
+# Loading work.cache_tb
+# Loading work.memory
+# Loading work.cache
+# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'mem'.  Expected 12, found 11.
+#    Time: 0 ps  Iteration: 0  Instance: /cache_tb/mem File: C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/tb/cache_tb.sv Line: 50
+# ** Warning: (vsim-3722) C:/Users/geets/OneDrive/Documents/GitHub/riscv32i-arch-course-starter-fa26/project6-and-7/tb/cache_tb.sv(50): [TFMPC] - Missing connection for port 'o_wdone'.
