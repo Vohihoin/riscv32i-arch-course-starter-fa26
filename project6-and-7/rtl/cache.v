@@ -117,6 +117,12 @@ module cache (
 
     assign hit = hit0 || hit1;
 
+    reg [2:0] send_cnt;
+    reg o_mem_ren_reg;
+    reg o_mem_wen_reg;
+    reg o_busy_reg;
+    reg load_word;
+
     // Sending Memory Access Request to the memory
     assign o_mem_addr = {i_req_addr[31:4], send_cnt[1:0], 2'b00};
     assign o_mem_ren = o_mem_ren_reg;
@@ -140,7 +146,6 @@ module cache (
 
     reg load_tag;
     reg load_cache;
-    reg write_to_cache;
     reg update_lru_hit;
     reg update_lru_miss;
     reg store_hit;
@@ -171,16 +176,16 @@ module cache (
         
         if (store_hit) begin
             if (hit0) begin
-                datas0[cache][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas0[cache][word_bits][31:24], 
-                                              (i_req_mask[2]) ? i_req_wdata[23:16] : datas0[cache][word_bits][23:16], 
-                                              (i_req_mask[1]) ? i_req_wdata[15:8] : datas0[cache][word_bits][15:8], 
-                                              (i_req_mask[0]) ? i_req_wdata[7:0] : datas0[cache][word_bits][7:0] 
+                datas0[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas0[set][word_bits][31:24], 
+                                              (i_req_mask[2]) ? i_req_wdata[23:16] : datas0[set][word_bits][23:16], 
+                                              (i_req_mask[1]) ? i_req_wdata[15:8] : datas0[set][word_bits][15:8], 
+                                              (i_req_mask[0]) ? i_req_wdata[7:0] : datas0[set][word_bits][7:0] 
                                             };
             end else begin
-                datas1[cache][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas1[cache][word_bits][31:24], 
-                                              (i_req_mask[2]) ? i_req_wdata[23:16] : datas1[cache][word_bits][23:16], 
-                                              (i_req_mask[1]) ? i_req_wdata[15:8] : datas1[cache][word_bits][15:8], 
-                                              (i_req_mask[0]) ? i_req_wdata[7:0] : datas1[cache][word_bits][7:0] 
+                datas1[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas1[set][word_bits][31:24], 
+                                              (i_req_mask[2]) ? i_req_wdata[23:16] : datas1[set][word_bits][23:16], 
+                                              (i_req_mask[1]) ? i_req_wdata[15:8] : datas1[set][word_bits][15:8], 
+                                              (i_req_mask[0]) ? i_req_wdata[7:0] : datas1[set][word_bits][7:0] 
                                             };
             end
         end
@@ -191,7 +196,7 @@ module cache (
                                               (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
                                               (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
                                               (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                            }
+                                            };
                 end
                 else begin
                     datas0[set][rec_cnt] <= i_mem_rdata;
@@ -204,7 +209,6 @@ module cache (
     reg rst_cnt;
 
     // Send count for counting how many load requests you've sent (3 bits)
-    reg [2:0] send_cnt;
     reg inc_send_cnt;
 
     always @(posedge i_clk) begin
@@ -234,12 +238,6 @@ module cache (
     localparam IDLE = 2'b00;
     localparam LOAD_CACHE = 2'b10;
     localparam STORE_MEM = 2'b11;
-
-    reg write_to_cache;
-    reg o_mem_ren_reg;
-    reg o_mem_wen_reg;
-    reg o_busy_reg;
-    reg load_word;
 
     wire active = (i_req_ren || i_req_wen);
 
