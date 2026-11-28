@@ -123,12 +123,6 @@ module cache (
     reg o_busy_reg;
     reg load_word;
 
-    // Sending Memory Access Request to the memory
-    assign o_mem_addr = {i_req_addr[31:4], send_cnt[1:0], 2'b00};
-    assign o_mem_ren = o_mem_ren_reg;
-    assign o_mem_wen = o_mem_wen_reg;
-    assign o_mem_wdata = i_req_wdata;
-
     // Saving i_req_ren and i_req_wen
     reg i_req_wen_saved;
     reg i_req_ren_saved;
@@ -205,6 +199,21 @@ module cache (
         end
     end
 
+    // Output logic
+    assign o_mem_ren = o_mem_ren_reg;
+    assign o_mem_wen = o_mem_wen_reg;
+    assign o_mem_addr = {i_req_addr[31:4], send_cnt[1:0], 2'b00};
+    assign o_mem_wdata = i_req_wdata;
+
+    assign o_busy = o_busy_reg;
+    assign o_res_rdata = (hit0) ? datas0[set][word_bits] : datas1[set][word_bits];
+
+    // assign o_mem_addr = {i_req_addr[31:4], send_cnt[1:0], 2'b00};
+    // assign o_mem_ren = o_mem_ren_reg;
+    // assign o_mem_wen = o_mem_wen_reg;
+    // assign o_mem_wdata = i_req_wdata;
+
+
     // STATE MACHINE LOGIC ------------------------------------------------------------------------
     reg rst_cnt;
 
@@ -261,7 +270,11 @@ module cache (
         inc_rec_cnt = 1'b0;
         store_hit = 1'b0;
         update_lru_hit = 1'b0;
+        update_lru_miss = 1'b0;
         load_word = 1'b0;
+        load_cache = 1'b0;
+        load_tag = 1'b0;
+        save_request = 1'b0;
         o_mem_ren_reg = 1'b0;
         o_mem_wen_reg = 1'b0;
         o_busy_reg = 1'b1;
@@ -269,6 +282,7 @@ module cache (
         case (state)
 
             IDLE: begin
+                o_busy_reg = 1'b0;
                 case (1'b1)
 
                     (hit && i_req_ren): begin
@@ -310,6 +324,8 @@ module cache (
             end
 
             LOAD_CACHE: begin
+                load_cache = 1'b1;
+
                 case (1'b1)
 
                     (i_mem_valid && (i_mem_ready && !send_cnt[2])): begin
