@@ -181,7 +181,7 @@ module hart #(
 
     wire [31:0] target_address;
 
-    wire ebreak_flush, branch_flush, flush_invalid;
+    wire branch_flush, flush_invalid;
 
     wire trap_unaligned_instruction_address;
 
@@ -196,7 +196,7 @@ module hart #(
         .stall(IF_ID_stall),
 
         // Instruction Memory Interface
-        .o_pc(o_imem_raddr),
+        .o_pc(i_IF_ID_output_PC),
         .o_imem_ren(o_imem_ren),
         .i_instruction(i_imem_rdata),
         .i_imem_ready(i_imem_ready),
@@ -204,10 +204,9 @@ module hart #(
 
         // Outputs
         .o_instruction(i_IF_ID_instruction),
-        .o_ebreak_flush(ebreak_flush),
         .o_branch_flush(branch_flush),
         .o_flush_invalid(flush_invalid),
-        .imem_output_pc(i_IF_ID_output_PC),
+        .imem_raddr(o_imem_raddr),
 
         // Trap Signals
         .o_trap_unaligned_instruction_address(trap_unaligned_instruction_address)
@@ -696,7 +695,6 @@ module hart #(
         .EX_MEM_RegWrite(o_EX_MEM_RegWrite),
         .reg_read(reg_read),
         .branch_flush(branch_flush),
-        .ebreak_flush(ebreak_flush),
         .flush_invalid(flush_invalid),
 
         .dmtc_stall(dmtc_stall),

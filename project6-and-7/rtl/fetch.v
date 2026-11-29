@@ -20,10 +20,9 @@ module fetch #(
 
     // Outputs
     output wire [31:0] o_instruction,
-    output wire        o_ebreak_flush,
     output wire        o_branch_flush,
     output wire        o_flush_invalid,
-    output wire [31:0] imem_output_pc,
+    output wire [31:0] imem_raddr,
 
     // Trap Signals
     output wire        o_trap_unaligned_instruction_address
@@ -35,24 +34,25 @@ module fetch #(
 
     wire inc, dec;
     wire ebreak;
-    wire pc_increment, pc_target, imem_output_pc_en;
+    wire pc_increment, imem_output_pc_en;
 
     reg [31:0] saved_branch_target;
-    
+    wire save_target, select_saved_branch_target, select_branch_target;
+
     always @(posedge i_clk) begin
         if (i_rst)
-            saved
+            saved_branch_target <= 32'b0;
+        else if (save_target)
+            saved_branch_target <= i_pc_target;
     end
-
-    wire select_saved_branch_target, select_branch_target;
 
     // PC register
     always @(posedge i_clk) begin
         if (i_rst) begin
             pc <= RESET_ADDR;
         end else if (select_saved_branch_target) begin
-            pc <= imem_output_pc;
-        end else if (pc_target) begin
+            pc <= saved_branch_target;
+        end else if (select_branch_target) begin
             pc <= i_pc_target;
         end else if (stall | !pc_increment) begin
             pc <= pc;
@@ -74,36 +74,62 @@ module fetch #(
         end
     end
 
-    assign imem_output_pc = pc - (inflight_counter << 2);    // Subtract pc by inflight_counter multiplied by 4
-    assign ebreak = (i_instruction[6:0] == 7'b1110011);
 
-    // Flight Traffic Control FSM
-    ftc fsm_ftc(
+    assign ebreak = (o_instruction[6:0] == 7'b1110011);
+
+    wire req_ren, busy;
+
+    cfc iCFC(
+        .i_clk(i_clk),
+        .i_rst(i_rst), 
+
+        //input signals
+        .ebreak(ebreak),
+        .busy(busy),
+        .branch(i_pc_sel),
+
+        //output signals
+        .req_ren(req_ren),
+        .pc_increment(pc_increment),
+        .select_branch_target(select_branch_target),
+        .save_target(save_target),
+        .select_saved_branch_target(select_saved_branch_target),
+        .branch_flush(o_branch_flush),
+        .flush_invalid(o_flush_invalid)
+
+    );
+
+    wire imem_wen; // unused signal, always 0
+    wire [31:0] imem_wdata; // unused signal since we don't write to mem
+
+    // Instantiate the cache module
+    cache imem_cache (
         .i_clk(i_clk),
         .i_rst(i_rst),
         
-        // Inputs Signal
-        .stall(stall),
-        .ebreak(ebreak),
-        .ready(i_imem_ready),
-        .branch(i_pc_sel),
-        .valid(i_imem_valid),
-        .inflight_cnt(inflight_counter),
+        // External Memory Interface
+        .i_mem_ready(i_imem_ready),
+        .i_mem_valid(i_imem_valid),
+        .i_mem_rdata(i_instruction),
 
-        // Output Signals
-        .ebreak_flush(o_ebreak_flush),
-        .branch_flush(o_branch_flush),
-        .flush_invalid(o_flush_invalid),
-        .ren(o_imem_ren),
-        .pc_increment(pc_increment),
-        .pc_target(pc_target),
-        .inc(inc),
-        .dec(dec),
-        .imem_output_pc(imem_output_pc_en)
+        .o_mem_addr(imem_raddr),
+        .o_mem_ren(o_imem_ren),
+        .o_mem_wen(imem_wen),
+        .o_mem_wdata(imem_wdata),
+
+        // Input Cache Signals
+        .i_req_addr(pc),
+        .i_req_ren(req_ren),
+        .i_req_wen(1'b0),
+        .i_req_wdata(32'bx),
+        .i_req_mask(4'b1111),
+
+        // Output Cache Signals
+        .o_busy(busy),
+        .o_res_rdata(o_instruction)
     );
 
     // Output assignment (driving o_instruction because)
-    assign o_instruction = i_instruction;
     assign o_pc = pc;
 
     // Trap if the lowest bit of address is a 1 (unaligned instruction address - assuming 16-bit alignment)

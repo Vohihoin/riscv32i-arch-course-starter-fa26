@@ -9,7 +9,6 @@ module fhu (
 
     // Flush Signals
     input  wire branch_flush,
-    input  wire ebreak_flush,
     input  wire flush_invalid,
 
     // Stall and Flush Signals
@@ -42,7 +41,7 @@ module fhu (
 
     assign IF_ID_stall = (ID_EX_MemRead && (ID_EX_rd != 5'd0) &&
                (((ID_EX_rd == rs1) && reg_read[0]) || ((ID_EX_rd == rs2) && reg_read[1]))) || dmtc_stall;
-    assign IF_ID_flush = branch_flush || ebreak_flush || flush_invalid;
+    assign IF_ID_flush = branch_flush || flush_invalid;
 
     assign ID_EX_stall = dmtc_stall;
     assign ID_EX_flush = IF_ID_stall;
