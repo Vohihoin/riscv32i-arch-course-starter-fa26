@@ -275,6 +275,7 @@ module cache (
     localparam IDLE = 2'b00;
     localparam LOAD_CACHE = 2'b10;
     localparam STORE_MEM = 2'b11;
+    localparam WAIT_MEM = 2'b01;
 
     wire active = (i_req_ren || i_req_wen);
 
@@ -407,11 +408,25 @@ module cache (
 
                     1'b1: begin
                         o_mem_wen_reg = 1'b1;
-                        next_state = IDLE;
+                        next_state = WAIT_MEM;
                     end
 
                     default: begin
                         next_state = STORE_MEM;
+                    end
+
+                endcase
+            end
+
+            WAIT_MEM: begin
+                case (i_mem_ready)
+
+                    1'b1: begin
+                        next_state = IDLE;
+                    end
+
+                    default: begin
+                        next_state = WAIT_MEM;
                     end
 
                 endcase
