@@ -92,7 +92,7 @@ module cache (
     reg [   31:0] datas1 [DEPTH - 1:0][D - 1:0];
     reg [T - 1:0] tags0  [DEPTH - 1:0];
     reg [T - 1:0] tags1  [DEPTH - 1:0];
-    reg [1:0] valid [DEPTH - 1:0];
+    reg [1:0] valid [DEPTH - 1:0]; // valid bits for each way in each set, bit 0 for way 0, bit 1 for way 1 per set
     reg       lru   [DEPTH - 1:0];
 
     // Fill in your implementation here.
@@ -142,7 +142,7 @@ module cache (
     reg load_cache;
     reg update_lru_hit;
     reg update_lru_miss;
-    reg store_hit;
+    reg store_hit; // Hit store, so store new data into the cache line
 
     reg [1:0] rec_cnt;
 
@@ -158,12 +158,15 @@ module cache (
                     if (update_lru_hit)
                         lru[i] <= hit0 ? 1'b1 : 1'b0;
 
-                    if (update_lru_miss) begin
+                    if (update_lru_miss) begin // After a miss has been resolved and all the data
+                                               // has been entered into the cache line, we mark
+                                               // the corresponding cache line as valid.
                         lru[i] <= ~lru[i];
                         valid[i][lru[i]] <= 1'b1;
                     end
 
-                    if (load_tag)
+                    if (load_tag) // you're writing into the least recently used set, but you don't
+                                  // want to mark it as valid until all the data has been loaded into the cache line
                         valid[i][lru[i]] <= 1'b0;
                 end
             end
