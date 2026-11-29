@@ -120,6 +120,10 @@ module cfc(
                     end
                 endcase
             end
+
+            default: begin
+                // Do nothing, stay in the same state
+            end
         endcase
     end
 
