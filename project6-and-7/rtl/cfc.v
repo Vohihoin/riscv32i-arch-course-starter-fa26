@@ -9,7 +9,6 @@ module cfc(
     input wire ebreak,
     input wire busy,
     input wire branch,
-    input wire [31:0] inflight_cnt,
 
     //output signals
     output reg req_ren,
