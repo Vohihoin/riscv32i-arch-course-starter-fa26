@@ -11,7 +11,7 @@ module cfc(
     input wire branch,
 
     //output signals
-    output reg req_ren,
+    output wire req_ren,
     output reg pc_increment,
     output reg select_branch_target,
     output reg save_target,
@@ -35,10 +35,10 @@ module cfc(
         else
             state <= next_state;
 
+    assign req_ren = (state == REQ) && !branch;
 
     always @(*) begin
 
-        req_ren = 1'b0;
         pc_increment = 1'b0;
         select_branch_target = 1'b0;
         save_target = 1'b0;
@@ -53,21 +53,21 @@ module cfc(
                         select_branch_target = 1'b1;
                     end
 
-                    (ebreak && ~busy): begin
-                        req_ren = 1'b1;
+                    (ebreak && ~busy /* && !branch */): begin
+                        // Do nothing but req_ren gets asserted
                         // if you get an e-break, you recycle the pc, but NOT asserting
                         // pc_increment, and you just remain in this same state, outputting this same
                         // instruction word
                     end
 
                     (~busy && ~branch): begin // If you get a cache hit that is not a branch or e-break
-                        req_ren = 1'b1;
+                        // Req ren is asserted
                         pc_increment = 1'b1;
                         next_state = REQ;
                     end
 
                     (busy && ~branch): begin // Cache miss without branch (e-break doesn't matter in this case)
-                        req_ren = 1'b1;
+                        // Req ren is asserted
                         next_state = WAIT;
                     end
 
