@@ -37,11 +37,20 @@ module fetch #(
     wire ebreak;
     wire pc_increment, pc_target, imem_output_pc_en;
 
+    reg [31:0] saved_branch_target;
+    
+    always @(posedge i_clk) begin
+        if (i_rst)
+            saved
+    end
+
+    wire select_saved_branch_target, select_branch_target;
+
     // PC register
     always @(posedge i_clk) begin
         if (i_rst) begin
             pc <= RESET_ADDR;
-        end else if (imem_output_pc_en) begin
+        end else if (select_saved_branch_target) begin
             pc <= imem_output_pc;
         end else if (pc_target) begin
             pc <= i_pc_target;
