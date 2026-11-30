@@ -19,7 +19,7 @@ module fhu (
     output wire ID_EX_stall,
     output wire ID_EX_flush,
     output wire EX_MEM_stall,
-    output wire MEM_WB_flush,
+    output wire MEM_WB_stall,
 
     input wire [4:0] ID_EX_rs1,
     input wire [4:0] ID_EX_rs2,
@@ -48,7 +48,7 @@ module fhu (
 
     assign EX_MEM_stall = dmtc_stall;
 
-    assign MEM_WB_flush = dmtc_stall;
+    assign MEM_WB_stall = dmtc_stall;
     
 
     // Forwarding logic
