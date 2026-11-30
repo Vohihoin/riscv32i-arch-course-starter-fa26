@@ -46,7 +46,13 @@ module mem (
     output wire        retire_trap_unaligned_address,
 
     // Data Memory Traffic Controller Stall Signal
-    output wire dmtc_stall
+    output wire dmtc_stall,
+
+    // Retire Signals
+    output wire [31:0] o_retire_addr,
+    output wire [3:0]  o_retire_mask,
+    output wire [31:0] o_retire_wdata,
+    output wire [31:0] o_retire_rdata
 );
 
     wire [1:0] shift_amt;
@@ -114,6 +120,12 @@ module mem (
 
     // Always read/write all 4 bytes of the word, since we are using a write-through cache
     assign o_dmem_mask = 4'b1111;
+
+    // Retire signals
+    assign o_retire_addr  = cache_addr;
+    assign o_retire_mask  = cache_byte_mask;
+    assign o_retire_wdata = cache_wdata;
+    assign o_retire_rdata = cache_rdata;
 
 endmodule
 

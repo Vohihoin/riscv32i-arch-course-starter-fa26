@@ -569,6 +569,10 @@ module hart #(
 
     // data memory traffic stall
     wire dmtc_stall;
+    wire [31:0] dmem_retire_addr;
+    wire [3:0] dmem_retire_byte_mask;
+    wire [31:0] dmem_retire_wdata;
+    wire [31:0] dmem_retire_rdata;
     
     //instantiate memory stage
     mem u_memory (
@@ -611,7 +615,13 @@ module hart #(
 
         // Trap Signal
         .retire_trap_unaligned_address(trap_unaligned_address),
-        .dmtc_stall(dmtc_stall)
+        .dmtc_stall(dmtc_stall),
+
+        // Retire Signals
+        .o_retire_addr(dmem_retire_addr),
+        .o_retire_mask(dmem_retire_byte_mask),
+        .o_retire_wdata(dmem_retire_wdata),
+        .o_retire_rdata(dmem_retire_rdata)
     );
 
 
@@ -868,12 +878,12 @@ module hart #(
             o_MEM_WB_nop_signal <= MEM_WB_flush || o_EX_MEM_nop_signal;
             o_MEM_WB_rs1_rdata <= o_EX_MEM_rs1_rdata;
             o_MEM_WB_rs2_rdata <= o_EX_MEM_rs2_rdata;
-            o_MEM_WB_dmem_addr <= o_dmem_addr;
-            o_MEM_WB_dmem_mask <= o_dmem_mask;
+            o_MEM_WB_dmem_addr <= dmem_retire_addr;
+            o_MEM_WB_dmem_mask <= dmem_retire_byte_mask;
             o_MEM_WB_dmem_ren <= o_EX_MEM_MemRead;
             o_MEM_WB_dmem_wen <= o_EX_MEM_MemWrite;
-            o_MEM_WB_dmem_rdata <= i_dmem_rdata;
-            o_MEM_WB_dmem_wdata <= o_dmem_wdata;
+            o_MEM_WB_dmem_rdata <= dmem_retire_rdata;
+            o_MEM_WB_dmem_wdata <= dmem_retire_wdata;
             o_MEM_WB_trap_unaligned_instruction_address <= o_EX_MEM_trap_unaligned_instruction_address;
             o_MEM_WB_trap_illegal_instruction <= o_EX_MEM_trap_illegal_instruction;
             o_MEM_WB_trap_unaligned_address <= trap_unaligned_address;
