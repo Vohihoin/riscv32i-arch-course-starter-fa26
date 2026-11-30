@@ -119,51 +119,14 @@ module cache_i (
 
     reg [2:0] send_cnt;
     reg o_mem_ren_reg;
-    reg o_mem_wen_reg;
     reg o_busy_reg;
     reg load_word;
 
-    // Saving i_req_ren and i_req_wen
-    reg i_req_wen_saved;
-    reg i_req_ren_saved;
-    reg save_request;
-
-    always @(posedge i_clk) begin
-        if (i_rst) begin
-            i_req_wen_saved <= 1'b0;
-            i_req_ren_saved <= 1'b0;
-        end else if (save_request) begin
-            i_req_wen_saved <= i_req_wen;
-            i_req_ren_saved <= i_req_ren;
-        end
-    end
-
     reg load_tag;
-    reg load_cache;
     reg update_lru_hit;
     reg update_lru_miss;
-    reg store_hit; // Hit store, so store new data into the cache line
 
     reg [1:0] rec_cnt;
-
-    // One Entry Buffer (address + merged word).
-    reg pend;
-    reg [31:0] pend_addr, pend_data;
-    reg set_pend;
-    wire pend_issue = pend && i_mem_ready;   // drain when memory is ready
-    wire [31:0] merged_word;
-
-    always @(posedge i_clk) begin
-        if (i_rst) begin
-            pend <= 1'b0;
-        end else if (set_pend) begin
-            pend      <= 1'b1;
-            pend_addr <= {i_req_addr[31:2], 2'b00};
-            pend_data <= merged_word;
-        end else if (pend_issue) begin
-            pend <= 1'b0;
-        end
-    end
 
     // Per-set valid/LRU: each generate copy owns exactly one set.
     genvar i;
@@ -201,65 +164,18 @@ module cache_i (
             end
         end
         
-        if (store_hit) begin
-            if (hit0) begin
-                datas0[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas0[set][word_bits][31:24], 
-                                            (i_req_mask[2]) ? i_req_wdata[23:16] : datas0[set][word_bits][23:16], 
-                                            (i_req_mask[1]) ? i_req_wdata[15:8] : datas0[set][word_bits][15:8], 
-                                            (i_req_mask[0]) ? i_req_wdata[7:0] : datas0[set][word_bits][7:0] 
-                                            };
-            end else begin
-                datas1[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas1[set][word_bits][31:24], 
-                                            (i_req_mask[2]) ? i_req_wdata[23:16] : datas1[set][word_bits][23:16], 
-                                            (i_req_mask[1]) ? i_req_wdata[15:8] : datas1[set][word_bits][15:8], 
-                                            (i_req_mask[0]) ? i_req_wdata[7:0] : datas1[set][word_bits][7:0] 
-                                            };
-            end
-        end
-        if (load_cache) begin
-            if (load_word) begin
-                if (i_req_wen_saved && word_bits == rec_cnt) begin
-                    if (lru[set] == 1'b0) begin
-                        datas0[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
-                                                (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
-                                                (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
-                                                (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                                };
-                    end else begin
-                        datas1[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
-                                                (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
-                                                (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
-                                                (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                                };
-                    end
-                end
-                else begin
-                    if (lru[set] == 1'b0)
-                        datas0[set][rec_cnt] <= i_mem_rdata;
-                    else begin
-                        datas1[set][rec_cnt] <= i_mem_rdata;
-                    end
-                end
-            end
+        if (load_word) begin
+            if (lru[set]) datas1[set][rec_cnt] <= i_mem_rdata;
+            else          datas0[set][rec_cnt] <= i_mem_rdata;
         end
     end
 
     // Output logic
     assign o_mem_ren = o_mem_ren_reg;
-    assign o_mem_wen = o_mem_wen_reg || pend_issue;
-    
-    wire [31:0] hit_word = hit1 ? datas1[set][word_bits] : datas0[set][word_bits];
+    assign o_mem_wen = 1'b0;
 
-    assign o_mem_addr  = pend_issue    ? pend_addr :
-                                        o_mem_wen_reg ? {i_req_addr[31:2], 2'b00} :
-                                                        {i_req_addr[31:4], send_cnt[1:0], 2'b00};
-
-    assign o_mem_wdata = pend_issue ? pend_data : merged_word;
-
-    assign merged_word = { i_req_mask[3] ? i_req_wdata[31:24] : hit_word[31:24],
-                           i_req_mask[2] ? i_req_wdata[23:16] : hit_word[23:16],
-                           i_req_mask[1] ? i_req_wdata[15:8]  : hit_word[15:8],
-                           i_req_mask[0] ? i_req_wdata[7:0]   : hit_word[7:0] };
+    assign o_mem_addr  = {i_req_addr[31:4], send_cnt[1:0], 2'b00};
+    assign o_mem_wdata = 32'b0;
 
     assign o_busy = o_busy_reg;
     assign o_res_rdata = (hit0) ? datas0[set][word_bits] : datas1[set][word_bits];
@@ -295,14 +211,10 @@ module cache_i (
     end
 
     // State Machine for cache controller
-    localparam IDLE = 2'b00;
-    localparam LOAD_CACHE = 2'b10;
-    localparam STORE_MEM = 2'b11;
-    localparam WAIT_MEM = 2'b01;
+    localparam IDLE = 2'b0;
+    localparam LOAD_CACHE = 2'b1;
 
-    wire active = (i_req_ren || i_req_wen);
-
-    reg [1:0] state, next_state;
+    reg state, next_state;
 
     // State Register
     always @(posedge i_clk) begin
@@ -320,16 +232,11 @@ module cache_i (
         rst_cnt = 1'b0;
         inc_send_cnt = 1'b0;
         inc_rec_cnt = 1'b0;
-        store_hit = 1'b0;
-        set_pend = 1'b0;
         update_lru_hit = 1'b0;
         update_lru_miss = 1'b0;
         load_word = 1'b0;
-        load_cache = 1'b0;
         load_tag = 1'b0;
-        save_request = 1'b0;
         o_mem_ren_reg = 1'b0;
-        o_mem_wen_reg = 1'b0;
         o_busy_reg = 1'b1;
 
         case (state)
@@ -344,41 +251,18 @@ module cache_i (
                         next_state = IDLE;
                     end
 
-                    // Store hit with memory ready && buffer empty
-                    (hit && i_req_wen && i_mem_ready && !pend): begin
-                        store_hit = 1'b1;
-                        o_mem_wen_reg = 1'b1;
-                        update_lru_hit = 1'b1;
-                        next_state = IDLE;
-                    end
-
-                    // Store hit with memory busy or buffer full... or if buffer is full and pending store is the same address as the current store, then we can just merge the data and send it to memory
-                    (hit && i_req_wen && ((!i_mem_ready ^ pend) ||
-                        (pend && (pend_addr == {i_req_addr[31:2], 2'b00})))): begin
-                        store_hit = 1'b1;
-                        set_pend = 1'b1;
-                        update_lru_hit = 1'b1;
-                        next_state = IDLE;
-                    end
-
-                    // Store hit & Buffer is full & Memory is busy: so stall in store mem state
-                    (hit && i_req_wen): begin
-                        o_busy_reg = 1'b1;
-                        next_state = STORE_MEM;
-                    end
-
-                    (!hit && active && i_mem_ready && !pend): begin
+                    // Load Miss when memory is ready: Start loading the cache
+                    (!hit && i_mem_ready && i_req_ren): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
-                        save_request = 1'b1;
                         load_tag = 1'b1;
                         o_busy_reg = 1'b1;
                         next_state = LOAD_CACHE;
                     end
 
-                    (!hit && active): begin
+                    // Load Miss when memory is not ready: Wait to load cache till memory is ready
+                    (!hit && !i_mem_ready && i_req_ren): begin
                         load_tag = 1'b1;
-                        save_request = 1'b1;
                         o_busy_reg = 1'b1;
                         next_state = LOAD_CACHE;
                     end
@@ -391,25 +275,17 @@ module cache_i (
             end
 
             LOAD_CACHE: begin
-                load_cache = 1'b1;
 
                 case (1'b1)
 
-                    (i_mem_valid && (rec_cnt == 2'b11) && i_req_ren_saved): begin
+                    (i_mem_valid && (rec_cnt == 2'b11)): begin
                         rst_cnt = 1'b1;
                         load_word = 1'b1;
                         update_lru_miss = 1'b1;
                         next_state = IDLE;
                     end
 
-                    (i_mem_valid && (rec_cnt == 2'b11) && i_req_wen_saved): begin
-                        rst_cnt = 1'b1;
-                        load_word = 1'b1;
-                        update_lru_miss = 1'b1;
-                        next_state = STORE_MEM;
-                    end
-
-                    (i_mem_valid && (i_mem_ready && !send_cnt[2]) && !pend): begin
+                    (i_mem_valid && (i_mem_ready && !send_cnt[2])): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
                         load_word = 1'b1;
@@ -417,13 +293,13 @@ module cache_i (
                         next_state = LOAD_CACHE;
                     end
 
-                    (!i_mem_valid && (i_mem_ready && !send_cnt[2]) && !pend): begin
+                    (!i_mem_valid && (i_mem_ready && !send_cnt[2])): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
                         next_state = LOAD_CACHE;
                     end
 
-                    (i_mem_valid && !(i_mem_ready && !send_cnt[2] && !pend)): begin
+                    (i_mem_valid && !(i_mem_ready && !send_cnt[2])): begin
                         o_mem_ren_reg = 1'b0;
                         inc_rec_cnt = 1'b1;
                         load_word = 1'b1;
@@ -432,36 +308,6 @@ module cache_i (
 
                     default: begin
                         next_state = LOAD_CACHE;
-                    end
-
-                endcase
-            end
-
-            STORE_MEM: begin
-                case (i_mem_ready && !pend)
-
-                    1'b1: begin
-                        o_mem_wen_reg = 1'b1;
-                        store_hit = 1'b1;
-                        next_state = WAIT_MEM;
-                    end
-
-                    default: begin
-                        next_state = STORE_MEM;
-                    end
-
-                endcase
-            end
-
-            WAIT_MEM: begin
-                case (i_mem_ready)
-
-                    1'b1: begin
-                        next_state = IDLE;
-                    end
-
-                    default: begin
-                        next_state = WAIT_MEM;
                     end
 
                 endcase
