@@ -66,7 +66,7 @@ module fetch #(
     end
 
     assign imem_output_pc = pc - (inflight_counter << 2);    // Subtract pc by inflight_counter multiplied by 4
-    assign ebreak = i_imem_ready && i_instruction[6:0] == 7'b1110011;
+    assign ebreak = i_imem_valid && i_instruction[6:0] == 7'b1110011;
 
     // Flight Traffic Control FSM
     ftc fsm_ftc(
