@@ -166,7 +166,7 @@ module hart #(
     wire ID_EX_stall;
     wire ID_EX_flush;
     wire EX_MEM_stall;
-    wire MEM_WB_flush;
+    wire MEM_WB_stall;
     
     // Fetch signals
     wire branch;
@@ -639,16 +639,8 @@ module hart #(
             o_MEM_WB_rd <= 5'd0;
             o_MEM_WB_pc_next <= 32'd0;
         end
-        else if (MEM_WB_flush) begin
-            o_MEM_WB_DataSel <= i_MEM_WB_DataSel;
-            o_MEM_WB_RegWrite <= 1'b0;
-            o_MEM_WB_pc <= i_MEM_WB_pc;
-            o_MEM_WB_pc_lui <= i_MEM_WB_pc_lui;
-            o_MEM_WB_read_align_data <= i_MEM_WB_read_align_data;
-            o_MEM_WB_alu_result <= i_MEM_WB_alu_result;
-            o_MEM_WB_rd <= i_MEM_WB_rd;
-            o_MEM_WB_pc_next <= i_MEM_WB_pc_next;
-        
+        else if (MEM_WB_stall) begin
+            // Hold the values in the pipeline register
         end else begin
             o_MEM_WB_DataSel <= i_MEM_WB_DataSel;
             o_MEM_WB_RegWrite <= i_MEM_WB_RegWrite;
@@ -706,7 +698,7 @@ module hart #(
         .ID_EX_stall(ID_EX_stall),
         .ID_EX_flush(ID_EX_flush),
         .EX_MEM_stall(EX_MEM_stall),
-        .MEM_WB_flush(MEM_WB_flush),
+        .MEM_WB_flush(MEM_WB_stall),
 
         .ID_EX_rs1(o_ID_EX_rs1),
         .ID_EX_rs2(o_ID_EX_rs2),
@@ -865,9 +857,12 @@ module hart #(
             o_MEM_WB_trap_unaligned_instruction_address <= 1'b0;
             o_MEM_WB_trap_illegal_instruction <= 1'b0;
             o_MEM_WB_trap_unaligned_address <= 1'b0;
+        end else if (MEM_WB_stall) begin
+            // Hold the values in the MEM/WB pipeline register
+            o_MEM_WB_nop_signal <= 1'b1;
         end else begin
             o_MEM_WB_instruction <= o_EX_MEM_instruction;
-            o_MEM_WB_nop_signal <= MEM_WB_flush || o_EX_MEM_nop_signal;
+            o_MEM_WB_nop_signal <= o_EX_MEM_nop_signal;
             o_MEM_WB_rs1_rdata <= o_EX_MEM_rs1_rdata;
             o_MEM_WB_rs2_rdata <= o_EX_MEM_rs2_rdata;
             o_MEM_WB_dmem_addr <= o_dmem_addr;
