@@ -103,7 +103,7 @@ module fetch #(
     wire [31:0] imem_wdata; // unused signal since we don't write to mem
 
     // Instantiate the cache module
-    cache imem_cache (
+    cache_i imem_cache (
         .i_clk(i_clk),
         .i_rst(i_rst),
         

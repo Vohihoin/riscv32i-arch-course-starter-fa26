@@ -92,7 +92,7 @@ module mem (
     assign MEM_WB_pc_next     = EX_MEM_pc + 32'd4;
 
     // Instantiate the cache module
-    cache dmem_cache (
+    cache_d dmem_cache (
         .i_clk(i_clk),
         .i_rst(i_rst),
         
