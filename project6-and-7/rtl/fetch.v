@@ -30,9 +30,7 @@ module fetch #(
 
     reg [31:0] pc;
     wire [31:0] o_next_pc;
-    reg [31:0] inflight_counter;
 
-    wire inc, dec;
     wire ebreak;
     wire pc_increment, imem_output_pc_en;
 
@@ -56,24 +54,28 @@ module fetch #(
             pc <= i_pc_target;
         end else if (stall | !pc_increment) begin
             pc <= pc;
+        end else if (take_predicted_pc) begin
+            pc <= pc_predicted;
         end else begin
             pc <= pc + 4;
         end
     end
 
-    // In Flight Counter register
-    always @(posedge i_clk) begin
-        if (i_rst) begin
-            inflight_counter <= 32'b0;
-        end else if (inc & !dec) begin
-            inflight_counter <= inflight_counter + 1;
-        end else if (dec & !inc) begin
-            inflight_counter <= inflight_counter - 1;
-        end else begin
-            inflight_counter <= inflight_counter;
-        end
-    end
+    wire prediction;
 
+    // Branch History Table
+    bht u_bht (
+        .i_clk(i_clk),
+        .i_rst(i_rst),
+        .if_pc(pc),
+        .ex_pc(),
+        .mispredicted(),
+        .predicted(),
+        .prediction(prediction)
+    );
+
+    wire [31:0] pc_predicted;
+    assign pc_predicted = (prediction) ? pc + ({{20{i_inst[31]}}, i_inst[7], i_inst[30:25], i_inst[11:8], 1'b0}) : pc + 4;
 
     assign ebreak = (o_instruction[6:0] == 7'b1110011);
 
