@@ -184,6 +184,25 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[9]
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/writeback.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/soc_core.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/rf.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/read_align.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/memory.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/imm.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/hart.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/ftc.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/format_gen.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/fhu.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/fetch.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/execute.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/dmtc.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/decode.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/control.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/cache.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/alu_cntrl.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/alu.v"
+set_global_assignment -name VERILOG_FILE "../../../../../../ECE552/riscv32i-arch-course-starter-fa26/project6_ec/rtl/align.v"
 set_global_assignment -name VERILOG_FILE hart.v
 set_global_assignment -name SDC_FILE ip/de1soc.sdc
 set_global_assignment -name VERILOG_FILE ip/mmio.v

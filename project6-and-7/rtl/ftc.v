@@ -237,6 +237,7 @@ module ftc(
                 casez ({valid, stall})
                     2'b10: begin
                         dec = 1'b1;
+                        branch_flush = 1'b1;
                         next_state = FLUSH;
                     end
                     2'b00: begin
