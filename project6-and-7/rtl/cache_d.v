@@ -192,6 +192,35 @@ module cache_d (
         end
     endgenerate
 
+    wire [31:0] hit_word = hit1 ? datas1[set][word_bits] : datas0[set][word_bits];
+
+    // Single byte merge used for both store hits and cache line loads
+    // load_fill is asserted when a word from memory is being written into the cache line
+    wire load_fill = load_cache && load_word;
+
+    // Only use the request bytes on a store hit, or on a write miss when the word coming
+    // back from memory is the same word that the store is writing to
+    wire merge_req = store_hit || (load_fill && i_req_wen_saved && (word_bits == rec_cnt));
+
+    // If we are loading the cache line, merge on top of the memory data,
+    // otherwise merge on top of the word that is currently in the hit way
+    wire [31:0] merge_base = load_fill ? i_mem_rdata : hit_word;
+    wire [3:0]  write_mask = merge_req ? i_req_mask : 4'b0000;
+
+    wire [31:0] write_data = { (write_mask[3]) ? i_req_wdata[31:24] : merge_base[31:24], 
+                               (write_mask[2]) ? i_req_wdata[23:16] : merge_base[23:16], 
+                               (write_mask[1]) ? i_req_wdata[15:8]  : merge_base[15:8], 
+                               (write_mask[0]) ? i_req_wdata[7:0]   : merge_base[7:0] 
+                             };
+
+    wire       write_cache = store_hit || load_fill;          // Write into the cache this cycle
+    wire       write_way   = load_fill ? lru[set] : ~hit0;    // Load goes to LRU way, store goes to the hit way
+    wire [1:0] write_word  = load_fill ? rec_cnt : word_bits; // Load uses the receive count, store uses the address
+
+    // merged_word only gets used on store hit cycles (memory write / pending buffer),
+    // and on those cycles write_data is the same merged word
+    assign merged_word = write_data;
+
     always @(posedge i_clk) begin
         if (load_tag) begin
             if (lru[set]) begin
@@ -201,45 +230,12 @@ module cache_d (
             end
         end
         
-        if (store_hit) begin
-            if (hit0) begin
-                datas0[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas0[set][word_bits][31:24], 
-                                            (i_req_mask[2]) ? i_req_wdata[23:16] : datas0[set][word_bits][23:16], 
-                                            (i_req_mask[1]) ? i_req_wdata[15:8] : datas0[set][word_bits][15:8], 
-                                            (i_req_mask[0]) ? i_req_wdata[7:0] : datas0[set][word_bits][7:0] 
-                                            };
+        // Write into the cache line (store hit or loading the line from memory)
+        if (write_cache) begin
+            if (write_way) begin
+                datas1[set][write_word] <= write_data;
             end else begin
-                datas1[set][word_bits] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : datas1[set][word_bits][31:24], 
-                                            (i_req_mask[2]) ? i_req_wdata[23:16] : datas1[set][word_bits][23:16], 
-                                            (i_req_mask[1]) ? i_req_wdata[15:8] : datas1[set][word_bits][15:8], 
-                                            (i_req_mask[0]) ? i_req_wdata[7:0] : datas1[set][word_bits][7:0] 
-                                            };
-            end
-        end
-        if (load_cache) begin
-            if (load_word) begin
-                if (i_req_wen_saved && word_bits == rec_cnt) begin
-                    if (lru[set] == 1'b0) begin
-                        datas0[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
-                                                (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
-                                                (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
-                                                (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                                };
-                    end else begin
-                        datas1[set][rec_cnt] <= { (i_req_mask[3]) ? i_req_wdata[31:24] : i_mem_rdata[31:24], 
-                                                (i_req_mask[2]) ? i_req_wdata[23:16] : i_mem_rdata[23:16], 
-                                                (i_req_mask[1]) ? i_req_wdata[15:8] : i_mem_rdata[15:8], 
-                                                (i_req_mask[0]) ? i_req_wdata[7:0] : i_mem_rdata[7:0]
-                                                };
-                    end
-                end
-                else begin
-                    if (lru[set] == 1'b0)
-                        datas0[set][rec_cnt] <= i_mem_rdata;
-                    else begin
-                        datas1[set][rec_cnt] <= i_mem_rdata;
-                    end
-                end
+                datas0[set][write_word] <= write_data;
             end
         end
     end
@@ -247,19 +243,12 @@ module cache_d (
     // Output logic
     assign o_mem_ren = o_mem_ren_reg;
     assign o_mem_wen = o_mem_wen_reg || pend_issue;
-    
-    wire [31:0] hit_word = hit1 ? datas1[set][word_bits] : datas0[set][word_bits];
 
-    assign o_mem_addr  = pend_issue    ? pend_addr :
-                                        o_mem_wen_reg ? {i_req_addr[31:2], 2'b00} :
-                                                        {i_req_addr[31:4], send_cnt[1:0], 2'b00};
+    assign o_mem_addr  = pend_issue  ? pend_addr :
+                                       o_mem_wen_reg ? {i_req_addr[31:2], 2'b00} :
+                                                       {i_req_addr[31:4], send_cnt[1:0], 2'b00};
 
     assign o_mem_wdata = pend_issue ? pend_data : merged_word;
-
-    assign merged_word = { i_req_mask[3] ? i_req_wdata[31:24] : hit_word[31:24],
-                           i_req_mask[2] ? i_req_wdata[23:16] : hit_word[23:16],
-                           i_req_mask[1] ? i_req_wdata[15:8]  : hit_word[15:8],
-                           i_req_mask[0] ? i_req_wdata[7:0]   : hit_word[7:0] };
 
     assign o_busy = o_busy_reg;
     assign o_res_rdata = (hit0) ? datas0[set][word_bits] : datas1[set][word_bits];
@@ -478,4 +467,3 @@ module cache_d (
 endmodule
 
 `default_nettype wire
-                               
