@@ -10,6 +10,9 @@ module fetch #(
     input  wire [31:0] i_pc_target,
     input  wire        i_pc_sel,
     input  wire        stall,
+    input  wire [31:0] ex_pc,
+    input  wire        mispredict,
+    input  wire        was_predicted,
 
     // Instruction Memory Interface
     output wire [31:0] o_pc,
@@ -23,6 +26,7 @@ module fetch #(
     output wire        o_branch_flush,
     output wire        o_flush_invalid,
     output wire [31:0] imem_raddr,
+    output wire        bht_prediction,
 
     // Trap Signals
     output wire        o_trap_unaligned_instruction_address
@@ -35,6 +39,7 @@ module fetch #(
     wire pc_increment, imem_output_pc_en;
 
     reg [31:0] saved_branch_target;
+    reg take_predicted_pc;
     wire save_target, select_saved_branch_target, select_branch_target;
 
     always @(posedge i_clk) begin
@@ -44,6 +49,7 @@ module fetch #(
             saved_branch_target <= i_pc_target;
     end
 
+    wire [31:0] pc_predicted;
     // PC register
     always @(posedge i_clk) begin
         if (i_rst) begin
@@ -61,21 +67,53 @@ module fetch #(
         end
     end
 
-    wire prediction;
+    wire branch_prediction;
 
     // Branch History Table
     bht u_bht (
         .i_clk(i_clk),
         .i_rst(i_rst),
         .if_pc(pc),
-        .ex_pc(),
-        .mispredicted(),
-        .predicted(),
-        .prediction(prediction)
+        .ex_pc(ex_pc),
+        .mispredict(mispredict),
+        .was_predicted(was_predicted),
+        .prediction(branch_prediction)
     );
 
-    wire [31:0] pc_predicted;
-    assign pc_predicted = (prediction) ? pc + ({{20{i_inst[31]}}, i_inst[7], i_inst[30:25], i_inst[11:8], 1'b0}) : pc + 4;
+    reg branch, jal, jalr;
+    assign bht_prediction = take_predicted_pc;
+
+    always @(*) begin
+        branch = 1'b0;
+        jal = 1'b0;
+        jalr = 1'b0;
+        take_predicted_pc = 1'b0;
+
+        case (1'b1)
+            (o_instruction[6:0] == 7'b1100111): begin // JALR
+                take_predicted_pc = 1'b0;
+                jalr = 1'b1;
+            end
+
+            (o_instruction[6:0] == 7'b1101111): begin // JAL
+                take_predicted_pc = 1'b1;
+                jal = 1'b1;
+            end
+            
+            (o_instruction[6:0] == 7'b1100011): begin // Branch
+                take_predicted_pc = branch_prediction;
+                branch = 1'b1;
+            end
+
+            default: begin
+                take_predicted_pc = 1'b0;
+            end
+        endcase
+    end
+
+    assign pc_predicted = (jal)     ? pc + {{12{o_instruction[31]}}, o_instruction[19:12],  o_instruction[20], o_instruction[30:21], 1'b0} :
+                          (branch)  ? pc + ({{20{o_instruction[31]}}, o_instruction[7], o_instruction[30:25], o_instruction[11:8], 1'b0}) : 
+                                      pc;
 
     assign ebreak = (o_instruction[6:0] == 7'b1110011);
 

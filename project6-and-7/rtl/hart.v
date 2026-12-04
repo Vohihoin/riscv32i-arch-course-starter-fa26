@@ -178,13 +178,18 @@ module hart #(
     reg o_IF_ID_flush;
     reg [31:0] o_IF_ID_instruction;
     reg [31:0] o_IF_ID_input_PC;
+    reg o_IF_ID_bht_prediction;
 
     wire [31:0] target_address;
 
     wire branch_flush, flush_invalid;
+    wire bht_prediction;
 
     wire trap_unaligned_instruction_address;
+    wire was_predicted;
 
+    reg [31:0] o_ID_EX_output_pc;
+    
     // Institate the Fetch Stage
     fetch u_fetch (
         .i_clk(i_clk),
@@ -194,6 +199,9 @@ module hart #(
         .i_pc_target(target_address),
         .i_pc_sel(branch),
         .stall(IF_ID_stall),
+        .ex_pc(o_ID_EX_output_pc),
+        .mispredict(pc_imm_sel),
+        .was_predicted(was_predicted),
 
         // Instruction Memory Interface
         .o_pc(i_IF_ID_output_PC),
@@ -207,6 +215,7 @@ module hart #(
         .o_branch_flush(branch_flush),
         .o_flush_invalid(flush_invalid),
         .imem_raddr(o_imem_raddr),
+        .bht_prediction(bht_prediction),
 
         // Trap Signals
         .o_trap_unaligned_instruction_address(trap_unaligned_instruction_address)
@@ -221,14 +230,17 @@ module hart #(
             o_IF_ID_instruction <= 32'd0;
             o_IF_ID_input_PC <= RESET_ADDR;
             o_IF_ID_flush <= 1'b0;
+            o_IF_ID_bht_prediction <= 1'b0;
         end else if (IF_ID_stall) begin
             o_IF_ID_instruction <= o_IF_ID_instruction;
             o_IF_ID_input_PC <= o_IF_ID_input_PC;
             o_IF_ID_flush <= o_IF_ID_flush || branch_IF_ID_flush;
+            o_IF_ID_bht_prediction <= o_IF_ID_bht_prediction;
         end else begin
             o_IF_ID_instruction <= i_IF_ID_instruction;
             o_IF_ID_input_PC <= i_IF_ID_output_PC;
             o_IF_ID_flush <= branch_IF_ID_flush || IF_ID_flush;
+            o_IF_ID_bht_prediction <= bht_prediction;
         end
     end  
 
@@ -331,7 +343,6 @@ module hart #(
     reg o_ID_EX_RegWrite;
     reg o_ID_EX_LoadStoreActive;
     
-    reg [31:0] o_ID_EX_output_pc;
     reg [31:0] o_ID_EX_read_data_1;
     reg [31:0] o_ID_EX_read_data_2;
     reg [31:0] o_ID_EX_immediate;
@@ -342,6 +353,7 @@ module hart #(
     reg [4:0] o_ID_EX_rs1;
     reg [4:0] o_ID_EX_rs2;
 
+    reg o_ID_EX_bht_prediction;
 
     assign branch = pc_imm_sel;
 
@@ -359,6 +371,7 @@ module hart #(
             o_ID_EX_MemWrite <= 1'b0;
             o_ID_EX_RegWrite <= 1'b0;
             o_ID_EX_LoadStoreActive <= 1'b0;
+            o_ID_EX_bht_prediction <= 1'b0;
         end
         else if (ID_EX_stall) begin
             o_ID_EX_JALRsel <= o_ID_EX_JALRsel;
@@ -372,6 +385,7 @@ module hart #(
             o_ID_EX_MemWrite <= o_ID_EX_MemWrite;
             o_ID_EX_RegWrite <= o_ID_EX_RegWrite;
             o_ID_EX_LoadStoreActive <= o_ID_EX_LoadStoreActive;
+            o_ID_EX_bht_prediction <= o_ID_EX_bht_prediction;
         end 
         else if (ID_EX_flush || pc_imm_sel || IF_ID_prev_flush) begin
             // Force Control Signals to 0 on Stall
@@ -386,6 +400,7 @@ module hart #(
             o_ID_EX_MemWrite <= 1'b0;
             o_ID_EX_RegWrite <= 1'b0;
             o_ID_EX_LoadStoreActive <= 1'b0;
+            o_ID_EX_bht_prediction <= 1'b0;
         end
         else begin
             o_ID_EX_JALRsel <= i_ID_EX_JALRsel;
@@ -399,6 +414,7 @@ module hart #(
             o_ID_EX_MemWrite <= i_ID_EX_MemWrite;
             o_ID_EX_RegWrite <= i_ID_EX_RegWrite;
             o_ID_EX_LoadStoreActive <= i_ID_EX_LoadStoreActive;
+            o_ID_EX_bht_prediction <= o_IF_ID_bht_prediction;
         end
     end
 
@@ -480,6 +496,11 @@ module hart #(
         .i_EX_EX_fwd(EX_EX_fwd),
         .i_MEM_EX_fwd(MEM_EX_fwd),
 
+        // Prediction Values
+        .prediction(o_ID_EX_bht_prediction),
+        .was_predicted(was_predicted),
+        .mispredicted(pc_imm_sel),
+
         // Outputs
         .o_pc(i_EX_MEM_pc),
         .o_MemRead(i_EX_MEM_MemRead),
@@ -495,7 +516,6 @@ module hart #(
         .o_rd(i_EX_MEM_rd),
 
         // outputs going to fetch stage
-        .o_pc_imm_sel(pc_imm_sel),
         .o_target_address(target_address)
     );
     

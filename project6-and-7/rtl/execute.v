@@ -25,8 +25,13 @@ module execute (
     input  wire        i_ALUSrc,
     input  wire        i_LoadStoreActive,
     input  wire        i_RegWrite,
+
+    // Branch Prediction Signals
+    input  wire        prediction,
+    output wire        was_predicted,
+    output wire        mispredicted,
+
     // Outputs
-    output wire        o_pc_imm_sel,
     output wire [31:0] o_target_address,
     output wire [31:0] o_pc,
     output wire        o_MemRead,
@@ -85,6 +90,7 @@ module execute (
     wire o_jalsel_or;
     wire [31:0] o_result_and;
     wire [31:0] imm_adder;
+    wire taken;
 
     wire alu_mux_sel  = i_funct3[2];
     wire o_eq_slt_mux = alu_mux_sel ? slt : eq;
@@ -92,13 +98,22 @@ module execute (
     wire o_branch_and = o_xor & i_Branch;
 
     assign o_jalsel_or  = i_JALsel | o_branch_and;
-    assign o_pc_imm_sel = o_jalsel_or | i_JALRsel;
+    assign taken = o_jalsel_or | i_JALRsel;
+    assign mispredicted = (i_JALRsel || i_JALsel || i_Branch) && (taken != prediction); // If taken != prediction, then we made a mistake
+                                                                                        // and we have to change our PC
     assign o_result_and = o_alu_result & ~32'd1;
     assign imm_adder  = i_pc + i_imm;
     assign o_pc_lui     = i_LUIsel ? i_imm : imm_adder;
 
-    assign o_target_address = i_JALRsel ? o_result_and : imm_adder; 
+    assign o_target_address = (prediction) ? o_pc + 4 : (i_JALRsel ? o_result_and : imm_adder); // if we predicted taken and were wrong
+                                                                                                // we need to go to "this PC" + 4
+                                                                                                // else we must have predicted non taken
+                                                                                                // and we should have taken, so we pick
+                                                                                                // the target
 
+    // Was_predicted said that we should update the BHT 
+    // Only want to update branch history table if the instruction that was predicted was a branch
+    assign was_predicted = i_Branch;
 
     // Output the pipelined signals
     assign o_pc = i_pc;
