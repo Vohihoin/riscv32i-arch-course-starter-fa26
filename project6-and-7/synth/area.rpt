@@ -1,0 +1,456 @@
+
+23. Printing statistics.
+
+=== writeback ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      209 wires
+      466 wire bits
+       13 public wires
+      270 public wire bits
+       12 ports
+      238 port bits
+      228 cells
+        2   $_ANDNOT_
+       65   $_AND_
+      160   $_NAND_
+        1   $_NOR_
+
+=== $paramod\rf\BYPASS_EN=s32'00000000000000000000000000000001 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4285 wires
+     6343 wire bits
+       72 public wires
+     2130 public wire bits
+        9 ports
+      114 port bits
+     5269 cells
+       21   $_ANDNOT_
+     2120   $_AND_
+     2050   $_NAND_
+        8   $_NOR_
+        6   $_ORNOT_
+       66   $_OR_
+      992   $_SDFFE_PP0P_
+        6   $_XNOR_
+
+=== read_align ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      142 wires
+      300 wire bits
+        8 public wires
+      166 public wire bits
+        4 ports
+       69 port bits
+      166 cells
+        2   $_ANDNOT_
+       24   $_AND_
+       24   $_MUX_
+       80   $_NAND_
+       24   $_ORNOT_
+       12   $_OR_
+
+=== mem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       68 wires
+      648 wire bits
+       40 public wires
+      620 public wire bits
+       35 ports
+      518 port bits
+       58 cells
+       27   $_AND_
+        1   $_NAND_
+        1   $_NOT_
+        1   $_XNOR_
+       28   $_XOR_
+        3 submodules
+        1   align
+        1   cache_d
+        1   read_align
+
+=== imm ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       49 wires
+      302 wire bits
+        9 public wires
+      262 public wire bits
+        3 ports
+       70 port bits
+       72 cells
+        3   $_ANDNOT_
+       22   $_AND_
+       13   $_MUX_
+       26   $_NAND_
+        3   $_NOR_
+        2   $_ORNOT_
+        3   $_OR_
+
+=== hart ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      363 wires
+     2454 wire bits
+      179 public wires
+     2270 public wire bits
+       33 ports
+      485 port bits
+     1105 cells
+        5   $_ANDNOT_
+       70   $_AND_
+       33   $_MUX_
+       96   $_NAND_
+       13   $_NOR_
+        1   $_NOT_
+       33   $_ORNOT_
+        5   $_OR_
+      844   $_SDFFE_PP0N_
+        3   $_SDFFE_PP1N_
+        1   $_SDFF_PP0_
+        1   $_SDFF_PP1_
+        6 submodules
+        1   decode
+        1   execute
+        1   fetch
+        1   fhu
+        1   mem
+        1   writeback
+
+=== format_gen ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+       27 wire bits
+        2 public wires
+       13 public wire bits
+        2 ports
+       13 port bits
+       20 cells
+        6   $_ANDNOT_
+       10   $_AND_
+        1   $_MUX_
+        1   $_NAND_
+        1   $_NOR_
+        1   $_OR_
+
+=== fhu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      109 wires
+      148 wire bits
+       24 public wires
+       63 public wire bits
+       22 ports
+       53 port bits
+       91 cells
+       38   $_AND_
+        6   $_NAND_
+        6   $_NOR_
+       12   $_ORNOT_
+        5   $_OR_
+       24   $_XNOR_
+
+=== fetch ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      534 wires
+      875 wire bits
+       34 public wires
+      375 public wire bits
+       19 ports
+      205 port bits
+      566 cells
+        4   $_ANDNOT_
+      112   $_AND_
+       23   $_MUX_
+      242   $_NAND_
+        8   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+       40   $_OR_
+       64   $_SDFFE_PP0P_
+       23   $_XNOR_
+       45   $_XOR_
+        3 submodules
+        1   bht
+        1   cache_i
+        1   cfc
+
+=== execute ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      493 wires
+     1014 wire bits
+       49 public wires
+      570 public wire bits
+       38 ports
+      433 port bits
+      605 cells
+       31   $_ANDNOT_
+       32   $_AND_
+      200   $_MUX_
+      186   $_NAND_
+       28   $_NOR_
+        1   $_NOT_
+        1   $_ORNOT_
+       49   $_OR_
+       18   $_XNOR_
+       59   $_XOR_
+        2 submodules
+        1   alu
+        1   alu_cntrl
+
+=== decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+      291 wire bits
+       34 public wires
+      291 public wire bits
+       33 ports
+      285 port bits
+        4 submodules
+        1   $paramod\rf\BYPASS_EN=s32'00000000000000000000000000000001
+        1   control
+        1   format_gen
+        1   imm
+
+=== control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+       71 wire bits
+       14 public wires
+       48 public wire bits
+       14 ports
+       48 port bits
+       39 cells
+        6   $_ANDNOT_
+       11   $_AND_
+       10   $_NAND_
+        2   $_NOR_
+        4   $_NOT_
+        4   $_ORNOT_
+        2   $_OR_
+
+=== cfc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       31 wires
+       33 wire bits
+       13 public wires
+       15 public wire bits
+       12 ports
+       12 port bits
+       27 cells
+        5   $_ANDNOT_
+        7   $_AND_
+        3   $_DFF_P_
+        2   $_NAND_
+        4   $_NOR_
+        2   $_ORNOT_
+        4   $_OR_
+
+=== cache_i ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    16405 wires
+    26035 wire bits
+      411 public wires
+    10009 public wire bits
+       16 ports
+      205 port bits
+    25827 cells
+       66   $_ANDNOT_
+     3761   $_AND_
+     9664   $_DFFE_PP_
+     5774   $_MUX_
+     5714   $_NAND_
+      113   $_NOR_
+      340   $_ORNOT_
+      274   $_OR_
+      101   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       16   $_XNOR_
+        3   $_XOR_
+
+=== cache_d ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    16702 wires
+    26459 wire bits
+      421 public wires
+    10146 public wire bits
+       16 ports
+      205 port bits
+    26278 cells
+       72   $_ANDNOT_
+     3917   $_AND_
+     9726   $_DFFE_PP_
+        4   $_DFF_P_
+     5941   $_MUX_
+     5744   $_NAND_
+      117   $_NOR_
+        2   $_NOT_
+      327   $_ORNOT_
+      274   $_OR_
+      104   $_SDFFE_PP0P_
+       42   $_XNOR_
+        8   $_XOR_
+
+=== bht ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       83 wires
+      153 wire bits
+       15 public wires
+       85 public wire bits
+        7 ports
+       69 port bits
+       85 cells
+       19   $_ANDNOT_
+       18   $_AND_
+       23   $_MUX_
+        1   $_NOR_
+        8   $_OR_
+       16   $_SDFF_PP0_
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1178 wires
+     1304 wire bits
+       11 public wires
+      137 public wire bits
+        9 ports
+      104 port bits
+     1201 cells
+       28   $_ANDNOT_
+      284   $_AND_
+      264   $_MUX_
+      381   $_NAND_
+       12   $_NOR_
+       15   $_NOT_
+       74   $_ORNOT_
+      110   $_OR_
+       24   $_XNOR_
+        9   $_XOR_
+
+=== alu_cntrl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+       28 wire bits
+        8 public wires
+       19 public wire bits
+        7 ports
+       18 port bits
+       15 cells
+        2   $_ANDNOT_
+        7   $_AND_
+        3   $_NAND_
+        1   $_NOR_
+        2   $_ORNOT_
+
+=== align ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       69 wires
+      309 wire bits
+       19 public wires
+      259 public wire bits
+        9 ports
+      139 port bits
+      119 cells
+       10   $_ANDNOT_
+       51   $_AND_
+       40   $_MUX_
+        9   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        2   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    61771 hart
+     5269   $paramod\rf\BYPASS_EN=s32'00000000000000000000000000000001
+       39   control
+       20   format_gen
+       72   imm
+      605 execute
+     1201   alu
+       15   alu_cntrl
+      566 fetch
+       85   bht
+    25827   cache_i
+       27   cfc
+       91 fhu
+       58 mem
+      119   align
+    26278   cache_d
+      166   read_align
+      228 writeback
+
+        +----------Count including submodules.
+        | 
+    40824 wires
+    67260 wire bits
+     1376 public wires
+    27748 public wire bits
+      300 ports
+     3283 port bits
+        - memories
+        - memory bits
+        - processes
+    61771 cells
+      282   $_ANDNOT_
+    10576   $_AND_
+    19390   $_DFFE_PP_
+        7   $_DFF_P_
+    12336   $_MUX_
+    14711   $_NAND_
+      320   $_NOR_
+       26   $_NOT_
+      835   $_ORNOT_
+      855   $_OR_
+      844   $_SDFFE_PP0N_
+     1261   $_SDFFE_PP0P_
+        3   $_SDFFE_PP1N_
+       18   $_SDFF_PP0_
+        1   $_SDFF_PP1_
+      154   $_XNOR_
+      152   $_XOR_
+        6 submodules
+        1   decode
+        1   execute
+        1   fetch
+        1   fhu
+        1   mem
+        1   writeback
+
