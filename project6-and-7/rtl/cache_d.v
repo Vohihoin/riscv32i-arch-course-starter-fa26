@@ -97,6 +97,12 @@ module cache_d (
 
     // Fill in your implementation here.
 
+
+// Set the cacheable RAM bounds before enabling speculative memory reads.
+    localparam ENABLE_PREFETCH = 1'b0;
+    localparam [31:0] PREFETCH_MIN_ADDR = 32'h00000000;
+    localparam [31:0] PREFETCH_MAX_ADDR = 32'hFFFFFFFF;
+
     // Bit splice the address into tag, set index, and offset.
     wire [T - 1:0] tag;
     wire [S - 1:0] set;
@@ -123,6 +129,32 @@ module cache_d (
     reg o_busy_reg;
     reg load_word;
 
+    // A demand arriving during a prefetch must be serviced after the refill.
+    // The CPU holds its address, mask and write data while o_busy is asserted.
+    reg deferred_ren, deferred_wen;
+    wire req_ren = i_req_ren || deferred_ren;
+    wire req_wen = i_req_wen || deferred_wen;
+
+    // State Machine for cache controller
+    localparam IDLE = 2'b00;
+    localparam LOAD_CACHE = 2'b10;
+    localparam STORE_MEM = 2'b11;
+    localparam WAIT_MEM = 2'b01;
+
+    wire active = (req_ren || req_wen);
+
+    reg [1:0] state, next_state;
+
+    reg prefetch_active;
+    reg pend;
+
+    // Preserve the original memory handshake.
+    wire write_ready = i_mem_ready;
+    wire read_ready = i_mem_ready;
+    wire read_valid = i_mem_valid;
+
+ 
+
     // Saving i_req_ren and i_req_wen
     reg i_req_wen_saved;
     reg i_req_ren_saved;
@@ -133,8 +165,8 @@ module cache_d (
             i_req_wen_saved <= 1'b0;
             i_req_ren_saved <= 1'b0;
         end else if (save_request) begin
-            i_req_wen_saved <= i_req_wen;
-            i_req_ren_saved <= i_req_ren;
+            i_req_wen_saved <= req_wen;
+            i_req_ren_saved <= req_ren;
         end
     end
 
@@ -146,13 +178,120 @@ module cache_d (
 
     reg [1:0] rec_cnt;
 
+    // Train once when a demand load is released by the cache.
+    // A miss may return to IDLE with i_req_ren already deasserted.
+    reg demand_read_completed;
+
+    always @(posedge i_clk) begin
+        if (i_rst) begin
+            demand_read_completed <= 1'b0;
+        end else begin
+            demand_read_completed <= (state == LOAD_CACHE) && !prefetch_active &&
+                                     i_req_ren_saved && update_lru_miss;
+        end
+    end
+
+    wire load_valid;
+    assign load_valid = !i_rst && (state == IDLE) && hit &&
+                        (req_ren || demand_read_completed);
+
+    wire [31:0] prefetcher_addr;
+    wire prefetcher_valid;
+    wire [1:0] prefetcher_chance;
+
+    addr_prediction u_addr_prediction (
+        .i_clk(i_clk),
+        .i_rst(i_rst),
+        .mem_addr(i_req_addr),
+        .load_valid(load_valid),
+        .prefetcher_addr(prefetcher_addr),
+        .prefetcher_valid(prefetcher_valid),
+        .prefetcher_chance(prefetcher_chance)
+    );
+
+    //Prefetcher buffer signals
+    wire [31:0] i_prefetch_addr;
+    wire i_prefetch_valid;
+
+    prefetch_buffer u_prefetch_buffer (
+        .i_clk(i_clk),
+        .i_rst(i_rst),
+        .prefetcher_addr(prefetcher_addr),
+        .prefetcher_valid(prefetcher_valid),
+        .buffer_addr(i_prefetch_addr),
+        .buffer_valid(i_prefetch_valid)
+    );
+
+    wire [31:0] prefetch_line_addr;
+
+    assign prefetch_line_addr = {i_prefetch_addr[31:4], 4'b0000};
+
+    wire [S-1:0] prefetch_set;
+    wire [T-1:0] prefetch_tag;
+
+    assign prefetch_set = prefetch_line_addr[O+S-1:O];
+
+    assign prefetch_tag = prefetch_line_addr[31:32-T];
+
+    wire prefetch_hit0;
+    wire prefetch_hit1;
+    wire prefetch_hit;
+
+    assign prefetch_hit0 = valid[prefetch_set][0] && (tags0[prefetch_set] == prefetch_tag);
+
+    assign prefetch_hit1 = valid[prefetch_set][1] && (tags1[prefetch_set] == prefetch_tag);
+
+    assign prefetch_hit = prefetch_hit0 || prefetch_hit1;
+    
+
+    wire start_prefetch;
+
+    assign start_prefetch = !i_rst && ENABLE_PREFETCH && i_prefetch_valid && !prefetch_hit && (state == IDLE) && !active && !pend && read_ready &&
+                            (prefetch_line_addr >= PREFETCH_MIN_ADDR) && ((prefetch_line_addr | 32'h0000000F) <= PREFETCH_MAX_ADDR);
+
+    reg [31:0] prefetch_fill_addr;
+
+    always @(posedge i_clk) begin
+        if (i_rst) begin
+            prefetch_fill_addr <= 32'b0;
+            prefetch_active    <= 1'b0;
+        end else if (start_prefetch) begin
+            prefetch_fill_addr <= prefetch_line_addr;
+            prefetch_active    <= 1'b1;
+        end else if (prefetch_active && update_lru_miss) begin
+            prefetch_active <= 1'b0;
+        end
+    end
+
+    // Keep the CPU lookup address separate from the refill address.
+    wire [31:0] fill_addr;
+    wire [S-1:0] fill_set;
+    wire [T-1:0] fill_tag;
+
+    assign fill_addr = prefetch_active ? prefetch_fill_addr :
+                       start_prefetch  ? prefetch_line_addr : i_req_addr;
+    assign fill_set = fill_addr[O+S-1:O];
+    assign fill_tag = fill_addr[31:32-T];
+
+    always @(posedge i_clk) begin
+        if (i_rst) begin
+            deferred_ren <= 1'b0;
+            deferred_wen <= 1'b0;
+        end else if (prefetch_active && (i_req_ren || i_req_wen)) begin
+            deferred_ren <= i_req_ren;
+            deferred_wen <= i_req_wen;
+        end else if (state == IDLE) begin
+            deferred_ren <= 1'b0;
+            deferred_wen <= 1'b0;
+        end
+    end
+
     // One Entry Buffer (address + merged word).
-    reg pend;
     reg [31:0] pend_addr, pend_data;
     reg set_pend;
-    wire pend_issue = pend && i_mem_ready;   // drain when memory is ready
+    wire pend_issue = pend && write_ready;   // drain when memory is ready
     wire [31:0] merged_word;
-
+   
     always @(posedge i_clk) begin
         if (i_rst) begin
             pend <= 1'b0;
@@ -173,18 +312,18 @@ module cache_d (
                 if (i_rst) begin
                     valid[i] <= 2'b00;
                     lru[i]   <= 1'b0;
-                end else if (set == i) begin
-                    if (update_lru_hit)
+                end else begin
+                    if ((set == i) && update_lru_hit)
                         lru[i] <= hit0 ? 1'b1 : 1'b0;
 
-                    if (update_lru_miss) begin // After a miss has been resolved and all the data
+                    if ((fill_set == i) && update_lru_miss) begin // After a miss has been resolved and all the data
                                                // has been entered into the cache line, we mark
                                                // the corresponding cache line as valid.
                         lru[i] <= ~lru[i];
                         valid[i][lru[i]] <= 1'b1;
                     end
 
-                    if (load_tag) // you're writing into the least recently used set, but you don't
+                    if ((fill_set == i) && load_tag) // you're writing into the least recently used set, but you don't
                                   // want to mark it as valid until all the data has been loaded into the cache line
                         valid[i][lru[i]] <= 1'b0;
                 end
@@ -200,7 +339,7 @@ module cache_d (
 
     // Only use the request bytes on a store hit, or on a write miss when the word coming
     // back from memory is the same word that the store is writing to
-    wire merge_req = store_hit || (load_fill && i_req_wen_saved && (word_bits == rec_cnt));
+    wire merge_req = store_hit || (load_fill && !prefetch_active && i_req_wen_saved && (word_bits == rec_cnt));
 
     // If we are loading the cache line, merge on top of the memory data,
     // otherwise merge on top of the word that is currently in the hit way
@@ -214,7 +353,8 @@ module cache_d (
                              };
 
     wire       write_cache = store_hit || load_fill;          // Write into the cache this cycle
-    wire       write_way   = load_fill ? lru[set] : ~hit0;    // Load goes to LRU way, store goes to the hit way
+    wire [S-1:0] write_set = load_fill ? fill_set : set;
+    wire       write_way   = load_fill ? lru[fill_set] : ~hit0;    // Load goes to LRU way, store goes to the hit way
     wire [1:0] write_word  = load_fill ? rec_cnt : word_bits; // Load uses the receive count, store uses the address
 
     // merged_word only gets used on store hit cycles (memory write / pending buffer),
@@ -223,19 +363,19 @@ module cache_d (
 
     always @(posedge i_clk) begin
         if (load_tag) begin
-            if (lru[set]) begin
-                tags1[set] <= tag;
+            if (lru[fill_set]) begin
+                tags1[fill_set] <= fill_tag;
             end else begin
-                tags0[set] <= tag;
+                tags0[fill_set] <= fill_tag;
             end
         end
         
         // Write into the cache line (store hit or loading the line from memory)
         if (write_cache) begin
             if (write_way) begin
-                datas1[set][write_word] <= write_data;
+                datas1[write_set][write_word] <= write_data;
             end else begin
-                datas0[set][write_word] <= write_data;
+                datas0[write_set][write_word] <= write_data;
             end
         end
     end
@@ -246,7 +386,7 @@ module cache_d (
 
     assign o_mem_addr  = pend_issue  ? pend_addr :
                                        o_mem_wen_reg ? {i_req_addr[31:2], 2'b00} :
-                                                       {i_req_addr[31:4], send_cnt[1:0], 2'b00};
+                                                       {fill_addr[31:4], send_cnt[1:0], 2'b00};
 
     assign o_mem_wdata = pend_issue ? pend_data : merged_word;
 
@@ -283,16 +423,6 @@ module cache_d (
         end
     end
 
-    // State Machine for cache controller
-    localparam IDLE = 2'b00;
-    localparam LOAD_CACHE = 2'b10;
-    localparam STORE_MEM = 2'b11;
-    localparam WAIT_MEM = 2'b01;
-
-    wire active = (i_req_ren || i_req_wen);
-
-    reg [1:0] state, next_state;
-
     // State Register
     always @(posedge i_clk) begin
         if (i_rst) begin
@@ -328,13 +458,13 @@ module cache_d (
                 case (1'b1)
 
                     // Load hit: update LRU and return data immediately
-                    (hit && i_req_ren): begin
+                    (hit && req_ren): begin
                         update_lru_hit = 1'b1;
                         next_state = IDLE;
                     end
 
                     // Store hit with memory ready && buffer empty
-                    (hit && i_req_wen && i_mem_ready && !pend): begin
+                    (hit && req_wen && write_ready && !pend): begin
                         store_hit = 1'b1;
                         o_mem_wen_reg = 1'b1;
                         update_lru_hit = 1'b1;
@@ -342,7 +472,7 @@ module cache_d (
                     end
 
                     // Store hit with memory busy or buffer full... or if buffer is full and pending store is the same address as the current store, then we can just merge the data and send it to memory
-                    (hit && i_req_wen && ((!i_mem_ready ^ pend) ||
+                    (hit && req_wen && ((!write_ready ^ pend) ||
                         (pend && (pend_addr == {i_req_addr[31:2], 2'b00})))): begin
                         store_hit = 1'b1;
                         set_pend = 1'b1;
@@ -351,12 +481,12 @@ module cache_d (
                     end
 
                     // Store hit & Buffer is full & Memory is busy: so stall in store mem state
-                    (hit && i_req_wen): begin
+                    (hit && req_wen): begin
                         o_busy_reg = 1'b1;
                         next_state = STORE_MEM;
                     end
 
-                    (!hit && active && i_mem_ready && !pend): begin
+                    (!hit && active && read_ready && !pend): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
                         save_request = 1'b1;
@@ -372,6 +502,15 @@ module cache_d (
                         next_state = LOAD_CACHE;
                     end
 
+                    // Prefetch only when no CPU request is waiting.
+                    (start_prefetch): begin
+                        o_mem_ren_reg = 1'b1;
+                        inc_send_cnt = 1'b1;
+                        load_tag = 1'b1;
+                        o_busy_reg = 1'b0;
+                        next_state = LOAD_CACHE;
+                    end
+
                     default: begin
                         next_state = IDLE;
                     end
@@ -382,23 +521,34 @@ module cache_d (
             LOAD_CACHE: begin
                 load_cache = 1'b1;
 
+                // Non-memory instructions can advance during a prefetch.
+                // A demand is held until it can be serviced in IDLE.
+                o_busy_reg = prefetch_active ? active : 1'b1;
+
                 case (1'b1)
 
-                    (i_mem_valid && (rec_cnt == 2'b11) && i_req_ren_saved): begin
+                    (prefetch_active && read_valid && (rec_cnt == 2'b11)): begin
                         rst_cnt = 1'b1;
                         load_word = 1'b1;
                         update_lru_miss = 1'b1;
                         next_state = IDLE;
                     end
 
-                    (i_mem_valid && (rec_cnt == 2'b11) && i_req_wen_saved): begin
+                    (read_valid && (rec_cnt == 2'b11) && !prefetch_active && i_req_ren_saved): begin
+                        rst_cnt = 1'b1;
+                        load_word = 1'b1;
+                        update_lru_miss = 1'b1;
+                        next_state = IDLE;
+                    end
+
+                    (read_valid && (rec_cnt == 2'b11) && !prefetch_active && i_req_wen_saved): begin
                         rst_cnt = 1'b1;
                         load_word = 1'b1;
                         update_lru_miss = 1'b1;
                         next_state = STORE_MEM;
                     end
 
-                    (i_mem_valid && (i_mem_ready && !send_cnt[2]) && !pend): begin
+                    (read_valid && (read_ready && !send_cnt[2]) && !pend): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
                         load_word = 1'b1;
@@ -406,13 +556,13 @@ module cache_d (
                         next_state = LOAD_CACHE;
                     end
 
-                    (!i_mem_valid && (i_mem_ready && !send_cnt[2]) && !pend): begin
+                    (!read_valid && (read_ready && !send_cnt[2]) && !pend): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
                         next_state = LOAD_CACHE;
                     end
 
-                    (i_mem_valid && !(i_mem_ready && !send_cnt[2] && !pend)): begin
+                    (read_valid && !(read_ready && !send_cnt[2] && !pend)): begin
                         o_mem_ren_reg = 1'b0;
                         inc_rec_cnt = 1'b1;
                         load_word = 1'b1;
@@ -427,7 +577,7 @@ module cache_d (
             end
 
             STORE_MEM: begin
-                case (i_mem_ready && !pend)
+                case (write_ready && !pend)
 
                     1'b1: begin
                         o_mem_wen_reg = 1'b1;

@@ -5,7 +5,8 @@ module mem (
     // Base signals
     input wire i_clk,
     input wire i_rst,
-
+    
+    
     // Inputs from EX/MEM Pipeline Register
     input  wire [31:0] EX_MEM_pc,
     input  wire [31:0] EX_MEM_pc_lui,
@@ -61,6 +62,9 @@ module mem (
     wire [31:0] cache_wdata;
     wire [31:0] cache_rdata;
 
+
+    
+
     // Align the address and data for the cache based on the funct3
     align u_align (
         .addr                          (EX_MEM_alu_result),
@@ -81,6 +85,8 @@ module mem (
         .funct3         (EX_MEM_funct3),
         .data_out       (MEM_WB_read_align_data)
     );
+    
+
 
     // Outputs to MEM/WB Pipeline Register
     assign MEM_WB_DataSel     = EX_MEM_DataSel;
@@ -90,7 +96,7 @@ module mem (
     assign MEM_WB_alu_result  = EX_MEM_alu_result;
     assign MEM_WB_rd          = EX_MEM_rd;
     assign MEM_WB_pc_next     = EX_MEM_pc + 32'd4;
-
+   
     // Instantiate the cache module
     cache_d dmem_cache (
         .i_clk(i_clk),
@@ -112,6 +118,7 @@ module mem (
         .i_req_wen(EX_MEM_MemWrite),
         .i_req_wdata(cache_wdata),
         .i_req_mask(cache_byte_mask),
+
 
         // Output Cache Signals
         .o_busy(dmtc_stall),
