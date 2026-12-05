@@ -7,7 +7,7 @@ module bht
     input i_rst,
 
     input wire [31:0] if_pc,
-    input wire [31:0] id_pc,
+    input wire [31:0] ex_pc,
 
     input wire mispredict,
     input wire was_predicted,
@@ -27,7 +27,7 @@ module bht
                     bht_entry[i] <= 2'b0;
                 end else begin
                         // Branch and there is a mispredict, update the specific bht entry
-                        if (was_predicted && (id_pc[BHT_INDEX_BITS + 1:2] == i) && mispredict) begin
+                        if (was_predicted && (ex_pc[BHT_INDEX_BITS + 1:2] == i) && mispredict) begin
                             if (bht_entry[i][1]) begin
                                 // if entry[1] is 1 means taken -> subtract by one
                                 bht_entry[i] <= bht_entry[i] - 1;
@@ -38,7 +38,7 @@ module bht
                         end
 
                         // Branch and there is no mispredict, update the specific bht entry
-                        if (was_predicted && (id_pc[BHT_INDEX_BITS + 1:2] == i) && !mispredict) begin
+                        if (was_predicted && (ex_pc[BHT_INDEX_BITS + 1:2] == i) && !mispredict) begin
                             if (bht_entry[i] == 2'b10) begin
                                 // if entry is 10, it means weak taken -> make it strong taken
                                 bht_entry[i] <= bht_entry[i] + 1;

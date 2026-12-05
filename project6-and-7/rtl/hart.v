@@ -189,8 +189,6 @@ module hart #(
     wire was_predicted;
 
     reg [31:0] o_ID_EX_output_pc;
-    wire [31:0] o_fetch_PC;
-
     
     // Institate the Fetch Stage
     fetch u_fetch (
@@ -201,12 +199,12 @@ module hart #(
         .i_pc_target(target_address),
         .i_pc_sel(branch),
         .stall(IF_ID_stall),
-        .id_pc(o_IF_ID_input_PC),
+        .ex_pc(o_ID_EX_output_pc),
         .mispredict(pc_imm_sel),
         .was_predicted(was_predicted),
 
         // Instruction Memory Interface
-        .o_pc(o_fetch_PC),
+        .o_pc(i_IF_ID_output_PC),
         .o_imem_ren(o_imem_ren),
         .i_instruction(i_imem_rdata),
         .i_imem_ready(i_imem_ready),
@@ -236,7 +234,7 @@ module hart #(
         end else if (IF_ID_stall) begin
             o_IF_ID_instruction <= o_IF_ID_instruction;
             o_IF_ID_input_PC <= o_IF_ID_input_PC;
-            o_IF_ID_flush <= o_IF_ID_flush; // || branch_IF_ID_flush;
+            o_IF_ID_flush <= o_IF_ID_flush || branch_IF_ID_flush;
             o_IF_ID_bht_prediction <= o_IF_ID_bht_prediction;
         end else begin
             o_IF_ID_instruction <= i_IF_ID_instruction;
@@ -245,10 +243,6 @@ module hart #(
             o_IF_ID_bht_prediction <= bht_prediction;
         end
     end  
-
-    // Signals to go to the FHU from decode
-    wire decode_branch_jalr;
-    //////////////////////////////////////////
 
     wire IF_ID_prev_flush;
     wire [4:0] o_decode_rs1;
@@ -285,10 +279,6 @@ module hart #(
     wire [1:0] reg_read;
     wire [4:0] i_ID_EX_rs1;
     wire [4:0] i_ID_EX_rs2;
-
-    wire [31:0] EX_ID_fwd;
-    wire EX_ID_Fwd_a;
-    wire EX_ID_Fwd_b;
     
     // Instantiate the Decode Stage
     decode u_decode (
@@ -328,33 +318,16 @@ module hart #(
         .reg_writeback(o_WB_RegWrite),
 
         // trap signals
-        .retire_trap_illegal_instruction(trap_illegal_instruction),
-
-        // ID Branch Resolution
-        .prediction(o_IF_ID_bht_prediction),
-        .mispredicted(pc_imm_sel),
-        .was_predicted(was_predicted),
-        .decode_branch_jalr(decode_branch_jalr),
-        .IF_ID_stall(IF_ID_stall),
-        .o_target_address(target_address),
-
-        //Forwarding Stuff
-        .E2ID_Fwd_a(EX_ID_Fwd_a),
-        .E2ID_Fwd_b(EX_ID_Fwd_b),
-        .EX_ID_fwd(EX_ID_fwd)
+        .retire_trap_illegal_instruction(trap_illegal_instruction)
     );
     
 
-    assign i_ID_EX_output_pc = decode_output_PC;
-
     // Retire Signal Logic
     // We are gonna override the pc of the instruction after a Branch/Jump (Taken) Instruction,
-    // With ID resolve, that is the instruction currently in the fetch stage 
     // as the nop instruction doesnt matter and we use the current pc value datapath to hold the pc 
     // target address and then when we retire the branch in the WB stage we use the pc in 
-    // the MEM stage (which is the PC+target value)
-
-    assign i_IF_ID_output_PC = (pc_imm_sel) ? target_address : o_fetch_PC; 
+    //the MEM stage (which is the PC+target value)
+    assign i_ID_EX_output_pc = (pc_imm_sel) ? target_address : decode_output_PC; 
 
     //outputs for ID/EX pipeline register
     //control signal outputs for ID/EX pipeline register
@@ -414,7 +387,7 @@ module hart #(
             o_ID_EX_LoadStoreActive <= o_ID_EX_LoadStoreActive;
             o_ID_EX_bht_prediction <= o_ID_EX_bht_prediction;
         end 
-        else if (ID_EX_flush /*PC Imm sel no longer needs to flush ID_EX || pc_imm_sel*/ || IF_ID_prev_flush) begin
+        else if (ID_EX_flush || pc_imm_sel || IF_ID_prev_flush) begin
             // Force Control Signals to 0 on Stall
             o_ID_EX_JALRsel <= 1'b0;
             o_ID_EX_LUIsel <= 1'b0;
@@ -525,7 +498,8 @@ module hart #(
 
         // Prediction Values
         .prediction(o_ID_EX_bht_prediction),
-
+        .was_predicted(was_predicted),
+        .mispredicted(pc_imm_sel),
 
         // Outputs
         .o_pc(i_EX_MEM_pc),
@@ -539,8 +513,10 @@ module hart #(
         .o_rf_read_1(i_EX_MEM_rf_read_1),
         .o_rf_read_2(i_EX_MEM_rf_read_2),
         .o_funct3(i_EX_MEM_funct3),
-        .o_rd(i_EX_MEM_rd)
+        .o_rd(i_EX_MEM_rd),
 
+        // outputs going to fetch stage
+        .o_target_address(target_address)
     );
     
     //outputs for EX/MEM pipeline register
@@ -729,7 +705,6 @@ module hart #(
     assign EX_EX_fwd = (o_EX_MEM_DataSel == 2'b10) ? o_EX_MEM_pc_lui :
                        (o_EX_MEM_DataSel == 2'b11) ? o_MEM_WB_pc_next:
                                                      o_EX_MEM_alu_result;
-    assign EX_ID_fwd = EX_EX_fwd;                
     assign MEM_EX_fwd = o_WB_rf_write_data;
 
     //instantiate hazard detection unit
@@ -758,13 +733,7 @@ module hart #(
         .MEM_WB_RegWrite(o_MEM_WB_RegWrite),
         .MEM_WB_rd(o_MEM_WB_rd),
         .Fwd_a(FwdA),
-        .Fwd_b(FwdB),
-
-        .EX_MEM_MemRead(o_EX_MEM_MemRead), 
-        .E2ID_Fwd_a(EX_ID_Fwd_a),
-        .E2ID_Fwd_b(EX_ID_Fwd_b),
-        .i_decode_branch_jalr(decode_branch_jalr),
-        .ID_EX_RegWrite(o_ID_EX_RegWrite)
+        .Fwd_b(FwdB)
 
     );
 
@@ -868,7 +837,7 @@ module hart #(
             o_ID_EX_trap_illegal_instruction <= o_ID_EX_trap_illegal_instruction;
         end else begin
             o_ID_EX_instruction <= o_IF_ID_instruction;
-            o_ID_EX_nop_signal <= /*ID EX no longer no-ped by pc_imm_sel ||*/ IF_ID_prev_flush || ID_EX_flush || o_IF_ID_nop_signal;
+            o_ID_EX_nop_signal <= pc_imm_sel || IF_ID_prev_flush || ID_EX_flush || o_IF_ID_nop_signal;
             o_ID_EX_trap_unaligned_instruction_address <= o_IF_ID_trap_unaligned_instruction_address;
             o_ID_EX_trap_illegal_instruction <= trap_illegal_instruction;
         end
