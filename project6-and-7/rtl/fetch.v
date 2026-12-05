@@ -10,7 +10,7 @@ module fetch #(
     input  wire [31:0] i_pc_target,
     input  wire        i_pc_sel,
     input  wire        stall,
-    input  wire [31:0] ex_pc,
+    input  wire [31:0] id_pc,
     input  wire        mispredict,
     input  wire        was_predicted,
 
@@ -74,7 +74,7 @@ module fetch #(
         .i_clk(i_clk),
         .i_rst(i_rst),
         .if_pc(pc),
-        .ex_pc(ex_pc),
+        .id_pc(id_pc),
         .mispredict(mispredict),
         .was_predicted(was_predicted),
         .prediction(branch_prediction)

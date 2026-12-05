@@ -201,7 +201,7 @@ module hart #(
         .i_pc_target(target_address),
         .i_pc_sel(branch),
         .stall(IF_ID_stall),
-        .ex_pc(o_ID_EX_output_pc),
+        .id_pc(o_IF_ID_input_PC),
         .mispredict(pc_imm_sel),
         .was_predicted(was_predicted),
 
