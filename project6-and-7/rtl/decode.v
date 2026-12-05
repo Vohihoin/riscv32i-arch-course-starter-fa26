@@ -21,6 +21,7 @@ module decode(
     // Branch Prediction Stuff
     input prediction,
     output mispredicted,
+    output waspredicted,
 
     // From Writeback
     input reg_writeback,
@@ -134,9 +135,13 @@ module decode(
 
 
     assign mispredicted  = (JALRsel || JALsel || Branch) && (prediction != taken);
-
+    assign waspredicted = Branch;
 
     // NEED EX TO ID forwarding
 
+    // Also need to stall if there is an instruction using the register in ID
+    // And Stall If there is a Load in Memory Stage and a Branch in ID using that load
+
+    // Stall has to stall everybody
 
 endmodule

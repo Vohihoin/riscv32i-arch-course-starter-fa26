@@ -28,7 +28,13 @@ module fhu (
 
     // 2'b00: no forwarding, 2'b01: MEM to EX forwarding, 2'b10: EX to EX forwarding
     output wire [1:0] Fwd_a,
-    output wire [1:0] Fwd_b
+    output wire [1:0] Fwd_b,
+
+    // Need to add these signals
+    input  wire EX_MEM_MemRead, 
+    output wire E2ID_Fwd_a,
+    output wire E2ID_Fwd_b,
+    input  wire i_decode_branch_jal_jalr
 );
 
     // Hazard Detection Unit
@@ -39,7 +45,17 @@ module fhu (
     assign rs1 = i_decode_rs1;
     assign rs2 = i_decode_rs2;
 
-    assign IF_ID_stall = (ID_EX_MemRead && (ID_EX_rd != 5'd0) &&
+    // New Stall
+    wire branch_load_stall;
+    assign branch_load_stall = i_decode_branch_jal_jalr 
+                               && EX_MEM_MemRead && (EX_MEM_rd != 5'b0) 
+                               && ((reg_read[0] && (EX_MEM_rd == i_decode_rs1)) 
+                               || (reg_read[1] && (EX_MEM_rd == i_decode_rs2)));
+    
+    assign branch_execute_stall;
+    assign branch_execute_stall;
+
+    assign IF_ID_stall = branch_load_stall && (ID_EX_MemRead && (ID_EX_rd != 5'd0) &&
                (((ID_EX_rd == rs1) && reg_read[0]) || ((ID_EX_rd == rs2) && reg_read[1]))) || dmtc_stall;
     assign IF_ID_flush = branch_flush || flush_invalid;
 
@@ -49,7 +65,11 @@ module fhu (
     assign EX_MEM_stall = dmtc_stall;
 
     assign MEM_WB_stall = dmtc_stall;
+
     
+    // EX TO ID Forwarding Logic
+    assign E2ID_Fwd_a = EX_MEM_RegWrite && (EX_MEM_rd != 5'd0) && (EX_MEM_rd == i_decode_rs1);
+    assign E2ID_Fwd_b = EX_MEM_RegWrite && (EX_MEM_rd != 5'd0) && (EX_MEM_rd == i_decode_rs2);
 
     // Forwarding logic
     assign Fwd_a = {
