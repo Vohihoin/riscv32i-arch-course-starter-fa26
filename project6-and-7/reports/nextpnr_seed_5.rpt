@@ -1,18 +1,13 @@
 
 
 Info: Logic utilisation before packing:
-<<<<<<< HEAD
-Info:     Total LUT4s:      7731/83640     9%
-Info:         logic LUTs:   5657/83640     6%
-=======
 Info:     Total LUT4s:      8050/83640     9%
 Info:         logic LUTs:   5976/83640     7%
->>>>>>> origin
 Info:         carry LUTs:    250/83640     0%
 Info:           RAM LUTs:   1216/10455    11%
 Info:          RAMW LUTs:    608/20910     2%
 
-Info:      Total DFFs:      2140/83640     2%
+Info:      Total DFFs:      2124/83640     2%
 
 Info: Packing IOs..
 Info: Packing constants..
@@ -20,19 +15,11 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
-<<<<<<< HEAD
-Info:     604 FFs paired with LUTs.
-Info: Generating derived timing constraints...
-Info: Promoting globals...
-Info:     promoting clock net i_clk$TRELLIS_IO_IN to global network
-Info: Checksum: 0x5d4d2456
-=======
 Info:     639 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info: Promoting globals...
 Info:     promoting clock net i_clk$TRELLIS_IO_IN to global network
 Info: Checksum: 0xd4aacf5c
->>>>>>> origin
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:       4/    205     1%
@@ -60,88 +47,8 @@ Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
 Info: 	        ECLKBRIDGECS:       0/      2     0%
 Info: 	                DCSC:       0/      2     0%
 Info: 	                 GND:       1/      1   100%
-Info: 	          TRELLIS_FF:    2140/  83640     2%
+Info: 	          TRELLIS_FF:    2124/  83640     2%
 Info: 	                 VCC:       1/      1   100%
-<<<<<<< HEAD
-Info: 	        TRELLIS_COMB:    7763/  83640     9%
-Info: 	        TRELLIS_RAMW:     304/  10455     2%
-
-Info: Placed 2 cells based on constraints.
-Info: Creating initial analytic placement for 6239 cells, random placement wirelen = 700230.
-Info:     at initial placer iter 0, wirelen = 1078
-Info:     at initial placer iter 1, wirelen = 978
-Info:     at initial placer iter 2, wirelen = 1096
-Info:     at initial placer iter 3, wirelen = 1037
-Info: Running main analytical placer, max placement attempts per cell = 13040724.
-Info:     at iteration #1, type ALL: wirelen solved = 1026, spread = 72381, legal = 73224; time = 0.13s
-Info:     at iteration #2, type ALL: wirelen solved = 7230, spread = 49720, legal = 50585; time = 0.14s
-Info:     at iteration #3, type ALL: wirelen solved = 11274, spread = 46205, legal = 47143; time = 0.13s
-Info:     at iteration #4, type ALL: wirelen solved = 15318, spread = 42801, legal = 43552; time = 0.13s
-Info:     at iteration #5, type ALL: wirelen solved = 17255, spread = 41571, legal = 42649; time = 0.13s
-Info:     at iteration #6, type ALL: wirelen solved = 18853, spread = 38987, legal = 40089; time = 0.12s
-Info:     at iteration #7, type ALL: wirelen solved = 19722, spread = 38743, legal = 39883; time = 0.14s
-Info:     at iteration #8, type ALL: wirelen solved = 21266, spread = 38016, legal = 39070; time = 0.12s
-Info:     at iteration #9, type ALL: wirelen solved = 22683, spread = 38231, legal = 38954; time = 0.12s
-Info:     at iteration #10, type ALL: wirelen solved = 23685, spread = 38537, legal = 39477; time = 0.12s
-Info:     at iteration #11, type ALL: wirelen solved = 24393, spread = 37454, legal = 38398; time = 0.14s
-Info:     at iteration #12, type ALL: wirelen solved = 24597, spread = 36518, legal = 37516; time = 0.12s
-Info:     at iteration #13, type ALL: wirelen solved = 24435, spread = 34839, legal = 36107; time = 0.12s
-Info:     at iteration #14, type ALL: wirelen solved = 24687, spread = 35036, legal = 36255; time = 0.14s
-Info:     at iteration #15, type ALL: wirelen solved = 24936, spread = 35634, legal = 36814; time = 0.12s
-Info:     at iteration #16, type ALL: wirelen solved = 25767, spread = 34339, legal = 35678; time = 0.12s
-Info:     at iteration #17, type ALL: wirelen solved = 25737, spread = 34429, legal = 35918; time = 0.12s
-Info:     at iteration #18, type ALL: wirelen solved = 26141, spread = 34026, legal = 35480; time = 0.12s
-Info:     at iteration #19, type ALL: wirelen solved = 25808, spread = 34241, legal = 35700; time = 0.12s
-Info:     at iteration #20, type ALL: wirelen solved = 26294, spread = 34404, legal = 35688; time = 0.12s
-Info:     at iteration #21, type ALL: wirelen solved = 26596, spread = 35448, legal = 36546; time = 0.12s
-Info:     at iteration #22, type ALL: wirelen solved = 27586, spread = 37983, legal = 38923; time = 0.12s
-Info:     at iteration #23, type ALL: wirelen solved = 29687, spread = 36025, legal = 37053; time = 0.12s
-Info: HeAP Placer Time: 4.62s
-Info:   of which solving equations: 2.79s
-Info:   of which spreading cells: 0.34s
-Info:   of which strict legalisation: 0.11s
-
-Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 4259, wirelen = 35480
-Info:   at iteration #5: temp = 0.000000, timing cost = 2211, wirelen = 32154
-Info:   at iteration #10: temp = 0.000000, timing cost = 2005, wirelen = 31329
-Info:   at iteration #15: temp = 0.000000, timing cost = 2097, wirelen = 31086
-Info:   at iteration #20: temp = 0.000000, timing cost = 2088, wirelen = 30998
-Info:   at iteration #25: temp = 0.000000, timing cost = 2121, wirelen = 30935
-Info:   at iteration #26: temp = 0.000000, timing cost = 2092, wirelen = 30930 
-Info: SA placement time 16.18s
-
-Info: Max frequency for clock '$glbnet$i_clk$TRELLIS_IO_IN': 38.84 MHz (PASS at 12.00 MHz)
-
-Info: Max delay <async>                             -> posedge $glbnet$i_clk$TRELLIS_IO_IN: 7.94 ns
-Info: Max delay posedge $glbnet$i_clk$TRELLIS_IO_IN -> <async>                            : 11.65 ns
-
-Info: Slack histogram:
-Info:  legend: times are in ps
-Info:          * represents 50 endpoint(s)
-Info:          + represents [1,50) endpoint(s)
-Info: [ 57585,  58823) |+
-Info: [ 58823,  60061) |**+
-Info: [ 60061,  61299) |***+
-Info: [ 61299,  62537) |***+
-Info: [ 62537,  63775) |**********+
-Info: [ 63775,  65013) |**********+
-Info: [ 65013,  66251) |***********+
-Info: [ 66251,  67489) |*****+
-Info: [ 67489,  68727) |***+
-Info: [ 68727,  69965) |*******+
-Info: [ 69965,  71203) |***+
-Info: [ 71203,  72441) |+
-Info: [ 72441,  73679) |*+
-Info: [ 73679,  74917) |******+
-Info: [ 74917,  76155) |******************+
-Info: [ 76155,  77393) |*****************+
-Info: [ 77393,  78631) |**************************+
-Info: [ 78631,  79869) |************************************************************ 
-Info: [ 79869,  81107) |******************+
-Info: [ 81107,  82345) |**************+
-Info: Checksum: 0xb0eac8cc
-=======
 Info: 	        TRELLIS_COMB:    8082/  83640     9%
 Info: 	        TRELLIS_RAMW:     304/  10455     2%
 
@@ -222,283 +129,11 @@ Info: [ 78922,  80063) |***********************************************+
 Info: [ 80063,  81204) |*****************+
 Info: [ 81204,  82345) |******************+
 Info: Checksum: 0xf46b6bf0
->>>>>>> origin
 Info: Routing globals...
 Info:     routing clock net $glbnet$i_clk$TRELLIS_IO_IN using global 8
 
 Info: Routing..
 Info: Setting up routing queue.
-<<<<<<< HEAD
-Info: Routing 38517 arcs.
-Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
-Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      240        759 |  240   759 |     37799|       0.44       0.44|
-Info:       2000 |      395       1604 |  155   845 |     37200|       0.16       0.60|
-Info:       3000 |      524       2475 |  129   871 |     36517|       0.16       0.77|
-Info:       4000 |      672       3327 |  148   852 |     35782|       0.18       0.95|
-Info:       5000 |      823       4176 |  151   849 |     35048|       0.17       1.12|
-Info:       6000 |      977       5022 |  154   846 |     34293|       0.17       1.29|
-Info:       7000 |     1154       5845 |  177   823 |     33614|       0.18       1.47|
-Info:       8000 |     1295       6704 |  141   859 |     32879|       0.18       1.65|
-Info:       9000 |     1447       7552 |  152   848 |     32190|       0.16       1.81|
-Info:      10000 |     1603       8396 |  156   844 |     31441|       0.18       1.99|
-Info:      11000 |     1771       9228 |  168   832 |     30696|       0.19       2.18|
-Info:      12000 |     1934      10065 |  163   837 |     29913|       0.20       2.38|
-Info:      13000 |     2129      10870 |  195   805 |     29236|       0.22       2.60|
-Info:      14000 |     2260      11739 |  131   869 |     28425|       0.18       2.78|
-Info:      15000 |     2392      12607 |  132   868 |     27669|       0.19       2.97|
-Info:      16000 |     2556      13443 |  164   836 |     26985|       0.23       3.20|
-Info:      17000 |     2740      14259 |  184   816 |     26237|       0.23       3.43|
-Info:      18000 |     2919      15080 |  179   821 |     25460|       0.22       3.65|
-Info:      19000 |     3138      15861 |  219   781 |     24869|       0.24       3.90|
-Info:      20000 |     3364      16635 |  226   774 |     24185|       0.23       4.12|
-Info:      21000 |     3586      17413 |  222   778 |     23484|       0.22       4.34|
-Info:      22000 |     3822      18177 |  236   764 |     22778|       0.23       4.58|
-Info:      23000 |     4076      18923 |  254   746 |     22226|       0.22       4.80|
-Info:      24000 |     4317      19682 |  241   759 |     21650|       0.24       5.05|
-Info:      25000 |     4602      20397 |  285   715 |     21043|       0.23       5.28|
-Info:      26000 |     4875      21124 |  273   727 |     20436|       0.23       5.51|
-Info:      27000 |     5180      21819 |  305   695 |     19865|       0.24       5.75|
-Info:      28000 |     5566      22421 |  386   602 |     19362|       0.23       5.99|
-Info:      29000 |     5918      23046 |  352   625 |     18792|       0.24       6.22|
-Info:      30000 |     6267      23676 |  349   630 |     18283|       0.22       6.44|
-Info:      31000 |     6552      24365 |  285   689 |     17676|       0.23       6.67|
-Info:      32000 |     6775      25004 |  223   639 |     16951|       0.18       6.85|
-Info:      33000 |     7007      25663 |  232   659 |     16207|       0.17       7.02|
-Info:      34000 |     7324      26249 |  317   586 |     15591|       0.20       7.22|
-Info:      35000 |     7582      26913 |  258   664 |     14923|       0.21       7.43|
-Info:      36000 |     7807      27637 |  225   724 |     14227|       0.19       7.62|
-Info:      37000 |     8042      28358 |  235   721 |     13490|       0.22       7.83|
-Info:      38000 |     8307      29052 |  265   694 |     12800|       0.21       8.04|
-Info:      39000 |     8537      29800 |  230   748 |     12083|       0.23       8.27|
-Info:      40000 |     8769      30516 |  232   716 |     11348|       0.23       8.50|
-Info:      41000 |     9019      31166 |  250   650 |     10681|       0.25       8.75|
-Info:      42000 |     9237      31885 |  218   719 |      9955|       0.27       9.02|
-Info:      43000 |     9412      32624 |  175   739 |      9176|       0.23       9.25|
-Info:      44000 |     9563      33461 |  151   837 |      8377|       0.35       9.60|
-Info:      45000 |     9773      34250 |  210   789 |      7815|       0.42      10.02|
-Info:      46000 |    10023      34990 |  250   740 |      7384|       0.38      10.40|
-Info:      47000 |    10246      35767 |  223   777 |      6787|       0.34      10.74|
-Info:      48000 |    10444      36550 |  198   783 |      6087|       0.26      11.00|
-Info:      49000 |    10595      37394 |  151   844 |      5268|       0.17      11.16|
-Info:      50000 |    10810      38179 |  215   785 |      4517|       0.26      11.42|
-Info:      51000 |    11109      38876 |  299   697 |      3930|       0.38      11.80|
-Info:      52000 |    11324      39651 |  215   775 |      3198|       0.30      12.10|
-Info:      53000 |    11499      40476 |  175   825 |      2427|       0.24      12.34|
-Info:      54000 |    11819      41143 |  320   667 |      1950|       0.35      12.68|
-Info:      55000 |    12087      41837 |  268   694 |      1344|       0.51      13.19|
-Info:      56000 |    12176      42674 |   89   837 |       467|       0.53      13.72|
-Info:      56543 |    12229      43127 |   53   453 |         0|       0.51      14.22|
-Info: Routing complete.
-Info: Router1 time 14.22s
-Info: Checksum: 0xa8df612e
-
-Info: Critical path report for clock '$glbnet$i_clk$TRELLIS_IO_IN' (posedge -> posedge):
-Info:       type curr  total name
-Info:   clk-to-q  0.52  0.52 Source u_hart.o_MEM_WB_instruction_TRELLIS_FF_Q_19.Q
-Info:    routing  0.83  1.36 Net u_hart.o_EX_MEM_rs2_rdata_TRELLIS_FF_Q_12_DI_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_Z_D_PFUMX_Z_C0[1] (18,44) -> (18,44)
-Info:                          Sink u_hart.o_MEM_WB_nop_signal_LUT4_C_1_Z_PFUMX_C0_Z_PFUMX_Z_1_C0_LUT4_Z.A
-Info:                          Defined in:
-Info:                               rtl/decode.v:24.17-24.31
-Info:      logic  0.24  1.60 Source u_hart.o_MEM_WB_nop_signal_LUT4_C_1_Z_PFUMX_C0_Z_PFUMX_Z_1_C0_LUT4_Z.F
-Info:    routing  0.63  2.23 Net u_hart.o_MEM_WB_RegWrite_LUT4_D_1_Z[1] (18,44) -> (19,44)
-Info:                          Sink u_hart.o_MEM_WB_nop_signal_LUT4_C_1_Z_PFUMX_C0_Z_PFUMX_Z_1_C0_LUT4_D_1.D
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.24  2.47 Source u_hart.o_MEM_WB_nop_signal_LUT4_C_1_Z_PFUMX_C0_Z_PFUMX_Z_1_C0_LUT4_D_1.F
-Info:    routing  2.19  4.66 Net u_hart.o_EX_MEM_rs2_rdata_TRELLIS_FF_Q_12_DI_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_Z_D[2] (19,44) -> (31,56)
-Info:                          Sink u_hart.o_MEM_WB_nop_signal_LUT4_C_1_Z_PFUMX_C0_Z_PFUMX_Z_1_C0_LUT4_D_1_Z_LUT4_D.C
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.24  4.89 Source u_hart.o_MEM_WB_nop_signal_LUT4_C_1_Z_PFUMX_C0_Z_PFUMX_Z_1_C0_LUT4_D_1_Z_LUT4_D.F
-Info:    routing  1.25  6.14 Net u_hart.o_EX_MEM_RegWrite_LUT4_C_Z_LUT4_D_C[6] (31,56) -> (28,62)
-Info:                          Sink u_hart.i_MEM_WB_pc_lui_TRELLIS_FF_Q_1_DI_LUT4_Z_D_LUT4_D_Z_LUT4_Z_2_D_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_D_Z_LUT4_Z_D_PFUMX_Z_C0_LUT4_D_Z_LUT4_D_1_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.26  6.40 Source u_hart.i_MEM_WB_pc_lui_TRELLIS_FF_Q_1_DI_LUT4_Z_D_LUT4_D_Z_LUT4_Z_2_D_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_D_Z_LUT4_Z_D_PFUMX_Z_C0_LUT4_D_Z_LUT4_D_1_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:    routing  1.72  8.12 Net u_hart.i_MEM_WB_pc_lui_TRELLIS_FF_Q_1_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D_Z_LUT4_Z_1_D[0] (28,62) -> (32,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.B
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.45  8.56 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
-Info:    routing  0.00  8.56 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (32,57) -> (32,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  8.64 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
-Info:    routing  0.00  8.64 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (32,57) -> (32,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
-Info:      logic  0.00  8.64 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
-Info:    routing  0.00  8.64 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (32,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  8.71 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
-Info:    routing  0.00  8.71 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
-Info:      logic  0.00  8.71 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
-Info:    routing  0.00  8.71 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  8.78 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
-Info:    routing  0.00  8.78 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
-Info:      logic  0.00  8.78 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
-Info:    routing  0.00  8.78 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT_CIN (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  8.85 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCO
-Info:    routing  0.00  8.85 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT$CCU2_FCI_INT (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCI
-Info:      logic  0.00  8.85 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCO
-Info:    routing  0.00  8.85 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_CIN (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  8.92 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1$CCU2_COMB0.FCO
-Info:    routing  0.00  8.92 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1$CCU2_FCI_INT (33,57) -> (33,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1$CCU2_COMB1.FCI
-Info:      logic  0.00  8.92 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1$CCU2_COMB1.FCO
-Info:    routing  0.00  8.92 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT (33,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  8.99 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  8.99 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN$CCU2_FCI_INT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  8.99 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  8.99 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.06 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.06 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.06 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.06 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.13 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.13 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.13 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.13 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.20 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.20 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (34,57) -> (34,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.20 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.20 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (34,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.27 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.27 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.27 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.27 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.35 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.35 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.35 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.35 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.42 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.42 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.42 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.42 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.49 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.49 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (35,57) -> (35,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.49 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.49 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (35,57) -> (36,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
-Info:                          Defined in:
-Info:                               rtl/alu.v:57.34-57.47
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:      logic  0.07  9.56 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
-Info:    routing  0.00  9.56 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (36,57) -> (36,57)
-Info:                          Sink u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
-Info:      logic  0.00  9.56 Source u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
-Info:    routing  0.00  9.56 Net $nextpnr_CCU2C_3$CIN (36,57) -> (36,57)
-Info:                          Sink $nextpnr_CCU2C_3$CCU2_COMB0.FCI
-Info:      logic  0.44  10.00 Source $nextpnr_CCU2C_3$CCU2_COMB0.F
-Info:    routing  0.73  10.73 Net u_hart.u_execute.u_alu_ctrl.alu_op_LUT4_C_Z_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT[4] (36,57) -> (36,55)
-Info:                          Sink u_hart.o_EX_MEM_rs2_rdata_TRELLIS_FF_Q_9_DI_LUT4_C_Z_LUT4_D_Z_PFUMX_Z_2_BLUT_LUT4_Z.M
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.26  10.98 Source u_hart.o_EX_MEM_rs2_rdata_TRELLIS_FF_Q_9_DI_LUT4_C_Z_LUT4_D_Z_PFUMX_Z_2_BLUT_LUT4_Z.OFX
-Info:    routing  0.43  11.42 Net u_hart.o_EX_MEM_rs2_rdata_TRELLIS_FF_Q_9_DI_LUT4_C_Z_LUT4_D_Z[6] (36,55) -> (37,55)
-Info:                          Sink u_hart.o_ID_EX_JALsel_LUT4_C_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.26  11.67 Source u_hart.o_ID_EX_JALsel_LUT4_C_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:    routing  2.37  14.04 Net u_hart.o_ID_EX_JALsel_LUT4_C_Z[0] (37,55) -> (7,59)
-Info:                          Sink u_hart.o_ID_EX_Branch_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.M
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.26  14.30 Source u_hart.o_ID_EX_Branch_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:    routing  1.83  16.13 Net u_hart.o_ID_EX_Branch_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z_L6MUX21_D1_Z[5] (7,59) -> (22,52)
-Info:                          Sink u_hart.u_decode.instruction_TRELLIS_FF_Q_30_DI_CCU2C_A1_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.26  16.38 Source u_hart.u_decode.instruction_TRELLIS_FF_Q_30_DI_CCU2C_A1_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:    routing  0.00  16.38 Net u_hart.u_decode.instruction_TRELLIS_FF_Q_30_DI_CCU2C_A1_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1 (22,52) -> (22,52)
-Info:                          Sink u_hart.u_decode.instruction_TRELLIS_FF_Q_30_DI_CCU2C_A1_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
-Info:      logic  0.24  16.62 Source u_hart.u_decode.instruction_TRELLIS_FF_Q_30_DI_CCU2C_A1_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:    routing  0.92  17.54 Net u_hart.u_decode.instruction_TRELLIS_FF_Q_30_DI_CCU2C_A1_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_CCU2C_S0_S1_LUT4_D_Z_PFUMX_BLUT_Z[6] (22,52) -> (22,56)
-Info:                          Sink u_hart.u_fetch.imem_cache.tags1.0.0_RAD_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.26  17.80 Source u_hart.u_fetch.imem_cache.tags1.0.0_RAD_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:    routing  1.28  19.08 Net u_hart.u_fetch.imem_cache.tags1.0.0_RAD_TRELLIS_FF_Q_DI (22,56) -> (13,55)
-Info:                          Sink u_hart.u_fetch.imem_cache.tags1.0.0_RAD_TRELLIS_FF_Q.M
-Info:      setup  0.00  19.08 Source u_hart.u_fetch.imem_cache.tags1.0.0_RAD_TRELLIS_FF_Q.M
-Info: 4.89 ns logic, 14.18 ns routing
-=======
 Info: Routing 39819 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
@@ -764,27 +399,10 @@ Info:    routing  1.02  18.50 Net u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_2_DI_LU
 Info:                          Sink u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_2_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_DI.M
 Info:      setup  0.00  18.50 Source u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_2_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_DI.M
 Info: 4.78 ns logic, 13.72 ns routing
->>>>>>> origin
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$i_clk$TRELLIS_IO_IN':
 Info:       type curr  total name
 Info:     source  0.00  0.00 Source i_rst$tr_io.O
-<<<<<<< HEAD
-Info:    routing  3.94  3.94 Net i_rst$TRELLIS_IO_IN (0,38) -> (12,72)
-Info:                          Sink u_hart.u_memory.dmem_cache.load_cache_LUT4_A.B
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.24  4.18 Source u_hart.u_memory.dmem_cache.load_cache_LUT4_A.F
-Info:    routing  1.10  5.27 Net u_hart.u_memory.dmem_cache.load_cache_LUT4_A_Z[3] (12,72) -> (11,71)
-Info:                          Sink u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z.D
-Info:                          Defined in:
-Info:                               /home/vahe/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
-Info:      logic  0.40  5.67 Source u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:    routing  0.67  6.35 Net u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q_DI (11,71) -> (11,69)
-Info:                          Sink u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q.M
-Info:      setup  0.00  6.35 Source u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q.M
-Info: 0.64 ns logic, 5.71 ns routing
-=======
 Info:    routing  7.49  7.49 Net i_rst$TRELLIS_IO_IN (18,95) -> (27,6)
 Info:                          Sink u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z.B
 Info:                          Defined in:
@@ -804,48 +422,10 @@ Info:    routing  0.13  10.31 Net u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q_
 Info:                          Sink u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q.DI
 Info:      setup  0.00  10.31 Source u_hart.u_memory.dmem_cache.state_TRELLIS_FF_Q.DI
 Info: 0.71 ns logic, 9.60 ns routing
->>>>>>> origin
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$i_clk$TRELLIS_IO_IN' -> '<async>':
 Info:       type curr  total name
 Info:   clk-to-q  0.52  0.52 Source o_obs_TRELLIS_FF_Q.Q
-<<<<<<< HEAD
-Info:    routing  6.58  7.10 Net o_obs$TRELLIS_IO_OUT (18,64) -> (110,95)
-Info:                          Sink o_obs$tr_io.I
-Info:                          Defined in:
-Info:                               rtl/hart_wrap.v:5.17-5.22
-Info: 0.52 ns logic, 6.58 ns routing
-
-Info: Max frequency for clock '$glbnet$i_clk$TRELLIS_IO_IN': 52.42 MHz (PASS at 12.00 MHz)
-
-Info: Max delay <async>                             -> posedge $glbnet$i_clk$TRELLIS_IO_IN: 6.35 ns
-Info: Max delay posedge $glbnet$i_clk$TRELLIS_IO_IN -> <async>                            : 7.10 ns
-
-Info: Slack histogram:
-Info:  legend: times are in ps
-Info:          * represents 41 endpoint(s)
-Info:          + represents [1,41) endpoint(s)
-Info: [ 64254,  65161) |+
-Info: [ 65161,  66068) |***+
-Info: [ 66068,  66975) |**+
-Info: [ 66975,  67882) |******+
-Info: [ 67882,  68789) |****************+
-Info: [ 68789,  69696) |**********+
-Info: [ 69696,  70603) |**********+
-Info: [ 70603,  71510) |****************+
-Info: [ 71510,  72417) |******+
-Info: [ 72417,  73324) |*+
-Info: [ 73324,  74231) |*+
-Info: [ 74231,  75138) |*+
-Info: [ 75138,  76045) |*+
-Info: [ 76045,  76952) |****+
-Info: [ 76952,  77859) |*****************************+
-Info: [ 77859,  78766) |**************************+
-Info: [ 78766,  79673) |**********************************+
-Info: [ 79673,  80580) |************************************************************ 
-Info: [ 80580,  81487) |*************************+
-Info: [ 81487,  82394) |**************+
-=======
 Info:    routing  1.98  2.51 Net o_obs$TRELLIS_IO_OUT (22,18) -> (0,17)
 Info:                          Sink o_obs$tr_io.I
 Info:                          Defined in:
@@ -881,6 +461,5 @@ Info: [ 78879,  79757) |********************************************************
 Info: [ 79757,  80635) |****************************************************+
 Info: [ 80635,  81513) |**********************+
 Info: [ 81513,  82391) |***************+
->>>>>>> origin
 
 Info: Program finished normally.
