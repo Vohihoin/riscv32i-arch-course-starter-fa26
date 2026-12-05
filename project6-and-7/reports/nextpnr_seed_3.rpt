@@ -1,8 +1,13 @@
 
 
 Info: Logic utilisation before packing:
+<<<<<<< HEAD
 Info:     Total LUT4s:      7731/83640     9%
 Info:         logic LUTs:   5657/83640     6%
+=======
+Info:     Total LUT4s:      8050/83640     9%
+Info:         logic LUTs:   5976/83640     7%
+>>>>>>> origin
 Info:         carry LUTs:    250/83640     0%
 Info:           RAM LUTs:   1216/10455    11%
 Info:          RAMW LUTs:    608/20910     2%
@@ -15,11 +20,19 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
+<<<<<<< HEAD
 Info:     604 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info: Promoting globals...
 Info:     promoting clock net i_clk$TRELLIS_IO_IN to global network
 Info: Checksum: 0x5d4d2456
+=======
+Info:     639 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net i_clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0xd4aacf5c
+>>>>>>> origin
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:       4/    205     1%
@@ -49,6 +62,7 @@ Info: 	                DCSC:       0/      2     0%
 Info: 	                 GND:       1/      1   100%
 Info: 	          TRELLIS_FF:    2140/  83640     2%
 Info: 	                 VCC:       1/      1   100%
+<<<<<<< HEAD
 Info: 	        TRELLIS_COMB:    7763/  83640     9%
 Info: 	        TRELLIS_RAMW:     304/  10455     2%
 
@@ -129,11 +143,92 @@ Info: [ 79028,  80130) |****************************+
 Info: [ 80130,  81232) |********************+
 Info: [ 81232,  82334) |*************+
 Info: Checksum: 0x17eaccd6
+=======
+Info: 	        TRELLIS_COMB:    8082/  83640     9%
+Info: 	        TRELLIS_RAMW:     304/  10455     2%
+
+Info: Placed 2 cells based on constraints.
+Info: Creating initial analytic placement for 6277 cells, random placement wirelen = 712090.
+Info:     at initial placer iter 0, wirelen = 1046
+Info:     at initial placer iter 1, wirelen = 1295
+Info:     at initial placer iter 2, wirelen = 1234
+Info:     at initial placer iter 3, wirelen = 1089
+Info: Running main analytical placer, max placement attempts per cell = 13825911.
+Info:     at iteration #1, type ALL: wirelen solved = 1101, spread = 60613, legal = 61527; time = 0.28s
+Info:     at iteration #2, type ALL: wirelen solved = 6597, spread = 53303, legal = 54778; time = 0.26s
+Info:     at iteration #3, type ALL: wirelen solved = 13909, spread = 45654, legal = 46817; time = 0.25s
+Info:     at iteration #4, type ALL: wirelen solved = 16920, spread = 43973, legal = 45156; time = 0.25s
+Info:     at iteration #5, type ALL: wirelen solved = 19617, spread = 41577, legal = 43042; time = 0.24s
+Info:     at iteration #6, type ALL: wirelen solved = 20953, spread = 40899, legal = 42325; time = 0.24s
+Info:     at iteration #7, type ALL: wirelen solved = 22276, spread = 40675, legal = 41970; time = 0.24s
+Info:     at iteration #8, type ALL: wirelen solved = 23195, spread = 40341, legal = 41648; time = 0.23s
+Info:     at iteration #9, type ALL: wirelen solved = 24884, spread = 38363, legal = 39855; time = 0.23s
+Info:     at iteration #10, type ALL: wirelen solved = 24822, spread = 39131, legal = 40467; time = 0.23s
+Info:     at iteration #11, type ALL: wirelen solved = 25446, spread = 38973, legal = 40464; time = 0.23s
+Info:     at iteration #12, type ALL: wirelen solved = 26964, spread = 39308, legal = 40656; time = 0.23s
+Info:     at iteration #13, type ALL: wirelen solved = 27874, spread = 37471, legal = 38832; time = 0.23s
+Info:     at iteration #14, type ALL: wirelen solved = 26947, spread = 37738, legal = 39261; time = 0.23s
+Info:     at iteration #15, type ALL: wirelen solved = 27734, spread = 37898, legal = 39137; time = 0.23s
+Info:     at iteration #16, type ALL: wirelen solved = 28650, spread = 37427, legal = 38748; time = 0.23s
+Info:     at iteration #17, type ALL: wirelen solved = 28591, spread = 36978, legal = 38525; time = 0.22s
+Info:     at iteration #18, type ALL: wirelen solved = 28841, spread = 36828, legal = 38094; time = 0.25s
+Info:     at iteration #19, type ALL: wirelen solved = 28806, spread = 36850, legal = 38192; time = 0.22s
+Info:     at iteration #20, type ALL: wirelen solved = 29271, spread = 36990, legal = 38187; time = 0.22s
+Info:     at iteration #21, type ALL: wirelen solved = 29683, spread = 37615, legal = 38832; time = 0.22s
+Info:     at iteration #22, type ALL: wirelen solved = 30203, spread = 37351, legal = 38817; time = 0.22s
+Info:     at iteration #23, type ALL: wirelen solved = 30103, spread = 37426, legal = 39020; time = 0.22s
+Info: HeAP Placer Time: 8.37s
+Info:   of which solving equations: 5.13s
+Info:   of which spreading cells: 0.69s
+Info:   of which strict legalisation: 0.26s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 4581, wirelen = 38094
+Info:   at iteration #5: temp = 0.000000, timing cost = 2512, wirelen = 34780
+Info:   at iteration #10: temp = 0.000000, timing cost = 2515, wirelen = 33484
+Info:   at iteration #15: temp = 0.000000, timing cost = 2472, wirelen = 33041
+Info:   at iteration #20: temp = 0.000000, timing cost = 2520, wirelen = 32884
+Info:   at iteration #25: temp = 0.000000, timing cost = 2502, wirelen = 32828
+Info:   at iteration #28: temp = 0.000000, timing cost = 2455, wirelen = 32789 
+Info: SA placement time 29.75s
+
+Info: Max frequency for clock '$glbnet$i_clk$TRELLIS_IO_IN': 38.91 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                             -> posedge $glbnet$i_clk$TRELLIS_IO_IN: 11.54 ns
+Info: Max delay posedge $glbnet$i_clk$TRELLIS_IO_IN -> <async>                            : 5.97 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 36 endpoint(s)
+Info:          + represents [1,36) endpoint(s)
+Info: [ 57631,  58866) |+
+Info: [ 58866,  60101) |*+
+Info: [ 60101,  61336) |*+
+Info: [ 61336,  62571) |*+
+Info: [ 62571,  63806) |******+
+Info: [ 63806,  65041) |**************************+
+Info: [ 65041,  66276) |***************+
+Info: [ 66276,  67511) |*******+
+Info: [ 67511,  68746) |*+
+Info: [ 68746,  69981) |*********+
+Info: [ 69981,  71216) |**********+
+Info: [ 71216,  72451) |********+
+Info: [ 72451,  73686) |****+
+Info: [ 73686,  74921) |********+
+Info: [ 74921,  76156) |***********************+
+Info: [ 76156,  77391) |******************************************+
+Info: [ 77391,  78626) |************************************************************ 
+Info: [ 78626,  79861) |****************************************+
+Info: [ 79861,  81096) |******************+
+Info: [ 81096,  82331) |**********************+
+Info: Checksum: 0xba9d66ef
+>>>>>>> origin
 Info: Routing globals...
 Info:     routing clock net $glbnet$i_clk$TRELLIS_IO_IN using global 8
 
 Info: Routing..
 Info: Setting up routing queue.
+<<<<<<< HEAD
 Info: Routing 38508 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
@@ -438,10 +533,170 @@ Info:                          Defined in:
 Info:                               rtl/hart_wrap.v:4.17-4.22
 Info:      setup  0.00  8.43 Source u_hart.i_imem_ready_TRELLIS_FF_Q.M
 Info: 0.00 ns logic, 8.43 ns routing
+=======
+Info: Routing 39864 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      131        868 |  131   868 |     39027|       0.85       0.85|
+Info:       2000 |      250       1749 |  119   881 |     38271|       0.32       1.17|
+Info:       3000 |      396       2603 |  146   854 |     37498|       0.31       1.48|
+Info:       4000 |      560       3439 |  164   836 |     36830|       0.34       1.81|
+Info:       5000 |      728       4271 |  168   832 |     36115|       0.35       2.16|
+Info:       6000 |      909       5090 |  181   819 |     35479|       0.37       2.53|
+Info:       7000 |     1105       5894 |  196   804 |     34744|       0.34       2.87|
+Info:       8000 |     1300       6699 |  195   805 |     34178|       0.34       3.21|
+Info:       9000 |     1461       7538 |  161   839 |     33525|       0.33       3.54|
+Info:      10000 |     1657       8342 |  196   804 |     32829|       0.32       3.85|
+Info:      11000 |     1824       9175 |  167   833 |     32246|       0.32       4.18|
+Info:      12000 |     1990      10009 |  166   834 |     31520|       0.35       4.53|
+Info:      13000 |     2144      10855 |  154   846 |     30880|       0.35       4.88|
+Info:      14000 |     2331      11668 |  187   813 |     30162|       0.34       5.22|
+Info:      15000 |     2511      12488 |  180   820 |     29504|       0.34       5.56|
+Info:      16000 |     2675      13324 |  164   836 |     28981|       0.37       5.94|
+Info:      17000 |     2852      14147 |  177   823 |     28255|       0.36       6.30|
+Info:      18000 |     3061      14938 |  209   791 |     27538|       0.36       6.66|
+Info:      19000 |     3249      15750 |  188   812 |     26832|       0.37       7.03|
+Info:      20000 |     3447      16552 |  198   802 |     26123|       0.37       7.40|
+Info:      21000 |     3670      17329 |  223   777 |     25483|       0.38       7.78|
+Info:      22000 |     3951      18048 |  281   719 |     24864|       0.40       8.18|
+Info:      23000 |     4178      18821 |  227   773 |     24257|       0.40       8.57|
+Info:      24000 |     4423      19576 |  245   755 |     23581|       0.38       8.96|
+Info:      25000 |     4708      20291 |  285   715 |     23095|       0.42       9.38|
+Info:      26000 |     5032      20967 |  324   676 |     22528|       0.39       9.76|
+Info:      27000 |     5315      21684 |  283   717 |     21925|       0.42      10.18|
+Info:      28000 |     5621      22378 |  306   694 |     21515|       0.48      10.66|
+Info:      29000 |     5798      23201 |  177   823 |     21354|       0.40      11.06|
+Info:      30000 |     6110      23889 |  312   688 |     20827|       0.46      11.52|
+Info:      31000 |     6487      24512 |  377   623 |     20337|       0.46      11.98|
+Info:      32000 |     6826      25173 |  339   661 |     19818|       0.42      12.40|
+Info:      33000 |     7146      25853 |  320   680 |     19287|       0.45      12.84|
+Info:      34000 |     7571      26418 |  425   565 |     18853|       0.45      13.29|
+Info:      35000 |     7971      26986 |  400   568 |     18378|       0.47      13.77|
+Info:      36000 |     8227      27666 |  256   680 |     17794|       0.42      14.19|
+Info:      37000 |     8606      28229 |  379   563 |     17289|       0.41      14.60|
+Info:      38000 |     8872      28819 |  266   590 |     16602|       0.35      14.95|
+Info:      39000 |     9158      29394 |  286   575 |     16053|       0.39      15.34|
+Info:      40000 |     9411      30038 |  253   644 |     15359|       0.33      15.66|
+Info:      41000 |     9673      30713 |  262   675 |     14690|       0.36      16.03|
+Info:      42000 |     9932      31397 |  259   684 |     14034|       0.37      16.40|
+Info:      43000 |    10208      32065 |  276   668 |     13331|       0.35      16.75|
+Info:      44000 |    10485      32735 |  277   670 |     12797|       0.48      17.23|
+Info:      45000 |    10780      33405 |  295   670 |     12165|       0.43      17.65|
+Info:      46000 |    11007      34118 |  227   713 |     11585|       0.44      18.09|
+Info:      47000 |    11216      34859 |  209   741 |     10828|       0.37      18.47|
+Info:      48000 |    11407      35613 |  191   754 |     10143|       0.39      18.86|
+Info:      49000 |    11641      36305 |  234   692 |      9583|       0.45      19.31|
+Info:      50000 |    11793      37106 |  152   801 |      8799|       0.42      19.73|
+Info:      51000 |    11946      37941 |  153   835 |      8079|       0.40      20.13|
+Info:      52000 |    12046      38841 |  100   900 |      7213|       0.33      20.46|
+Info:      53000 |    12141      39746 |   95   905 |      6322|       0.33      20.79|
+Info:      54000 |    12320      40567 |  179   821 |      5569|       0.45      21.25|
+Info:      55000 |    12565      41322 |  245   755 |      4958|       0.61      21.86|
+Info:      56000 |    12886      41986 |  321   664 |      4467|       0.58      22.44|
+Info:      57000 |    13177      42695 |  291   709 |      3836|       0.72      23.16|
+Info:      58000 |    13500      43372 |  323   677 |      3318|       0.66      23.81|
+Info:      59000 |    13658      44214 |  158   842 |      2522|       0.45      24.26|
+Info:      60000 |    13873      44968 |  215   754 |      1797|       0.66      24.92|
+Info:      61000 |    14007      45773 |  134   805 |       980|       1.19      26.11|
+Info:      62000 |    14065      46628 |   58   855 |        54|       1.07      27.18|
+Info:      62055 |    14067      46677 |    2    49 |         0|       0.16      27.34|
+Info: Routing complete.
+Info: Router1 time 27.34s
+Info: Checksum: 0x8f6b0141
+
+Info: Critical path report for clock '$glbnet$i_clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source u_hart.i_MEM_WB_alu_result_TRELLIS_FF_Q_7.Q
+Info:    routing  1.58  2.11 Net u_hart.i_MEM_WB_alu_result[6] (80,41) -> (91,47)
+Info:                          Sink u_hart.u_memory.dmem_cache.datas1.0.34_DO_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.34 Source u_hart.u_memory.dmem_cache.datas1.0.34_DO_LUT4_Z.F
+Info:    routing  1.06  3.40 Net u_hart.u_memory.dmem_cache.pend_LUT4_C_1_Z_LUT4_Z_1_D[1] (91,47) -> (92,48)
+Info:                          Sink u_hart.u_memory.dmem_cache.tags1.0.1$DPRAM_COMB1.C
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.64 Source u_hart.u_memory.dmem_cache.tags1.0.1$DPRAM_COMB1.F
+Info:    routing  0.89  4.52 Net u_hart.u_memory.dmem_cache.tags1.0.1_DO_1[3] (92,48) -> (92,49)
+Info:                          Sink u_hart.u_memory.dmem_cache.tags1.0.5_DO_2_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.76 Source u_hart.u_memory.dmem_cache.tags1.0.5_DO_2_LUT4_Z_1.F
+Info:    routing  0.68  5.44 Net u_hart.u_memory.dmem_cache.tags1.0.5_DO_2[4] (92,49) -> (92,51)
+Info:                          Sink u_hart.u_memory.dmem_cache.tags1.0.3_DO_LUT4_D_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  5.70 Source u_hart.u_memory.dmem_cache.tags1.0.3_DO_LUT4_D_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  5.70 Net u_hart.u_memory.dmem_cache.tags1.0.3_DO_LUT4_D_Z_L6MUX21_Z_D1 (92,51) -> (92,51)
+Info:                          Sink u_hart.u_memory.dmem_cache.tags1.0.3_DO_LUT4_D_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  5.94 Source u_hart.u_memory.dmem_cache.tags1.0.3_DO_LUT4_D_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.11  7.04 Net u_hart.u_memory.dmem_cache.tags1.0.3_DO_LUT4_D_Z[3] (92,51) -> (91,49)
+Info:                          Sink u_hart.u_memory.dmem_cache.datas1.0.53_DO_2_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  7.28 Source u_hart.u_memory.dmem_cache.datas1.0.53_DO_2_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1.F
+Info:    routing  1.30  8.58 Net u_hart.u_memory.dmem_cache.datas0.0.46_DO_3_LUT4_D_Z_PFUMX_BLUT_Z[3] (91,49) -> (90,41)
+Info:                          Sink u_hart.u_memory.dmem_cache.valid[0]_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  8.81 Source u_hart.u_memory.dmem_cache.valid[0]_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_LUT4_Z.F
+Info:    routing  0.85  9.66 Net u_hart.u_memory.dmem_cache.valid[0]_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z_L6MUX21_D1_Z[0] (90,41) -> (93,41)
+Info:                          Sink u_hart.u_memory.dmem_cache.pend_LUT4_C_2_Z_L6MUX21_Z_SD_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  9.92 Source u_hart.u_memory.dmem_cache.pend_LUT4_C_2_Z_L6MUX21_Z_SD_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  2.11  12.02 Net u_hart.o_ID_EX_MemRead_LUT4_B_D_LUT4_Z_D_LUT4_A_Z[5] (93,41) -> (74,49)
+Info:                          Sink u_hart.o_ID_EX_MemRead_LUT4_B_D_LUT4_Z_D_LUT4_A_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  12.28 Source u_hart.o_ID_EX_MemRead_LUT4_B_D_LUT4_Z_D_LUT4_A_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.24  13.52 Net u_hart.o_ID_EX_MemRead_LUT4_B_D_LUT4_Z_D_LUT4_A_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z[1] (74,49) -> (68,52)
+Info:                          Sink u_hart.u_decode.instruction_TRELLIS_FF_Q_7_DI_LUT4_D_Z_LUT4_D_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  13.76 Source u_hart.u_decode.instruction_TRELLIS_FF_Q_7_DI_LUT4_D_Z_LUT4_D_Z_LUT4_Z.F
+Info:    routing  0.42  14.18 Net u_hart.u_decode.instruction_TRELLIS_FF_Q_7_DI_LUT4_D_Z_LUT4_D_Z[3] (68,52) -> (68,52)
+Info:                          Sink u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.40  14.58 Source u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  14.58 Net u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_Z_D1 (68,52) -> (68,52)
+Info:                          Sink u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  14.82 Source u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.03  15.85 Net u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B[6] (68,52) -> (72,50)
+Info:                          Sink u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  16.10 Source u_hart.u_fetch.u_bht.if_pc_TRELLIS_FF_Q_1_CE_LUT4_Z_B_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.86  16.96 Net u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_1_DI_LUT4_Z_D[4] (72,50) -> (66,50)
+Info:                          Sink u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_3_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  17.21 Source u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_3_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_BLUT_LUT4_Z.OFX
+Info:    routing  1.57  18.78 Net u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_3_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_Z (66,50) -> (72,59)
+Info:                          Sink u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_3_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_DI.M
+Info:      setup  0.00  18.78 Source u_hart.u_fetch.imem_raddr_TRELLIS_FF_Q_3_DI_LUT4_Z_D_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_DI.M
+Info: 4.11 ns logic, 14.68 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$i_clk$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source i_rst$tr_io.O
+Info:    routing  8.53  8.53 Net i_rst$TRELLIS_IO_IN (126,83) -> (53,33)
+Info:                          Sink u_hart.u_decode.register_file.registers_out_wires[28]_TRELLIS_FF_Q_7.LSR
+Info:                          Defined in:
+Info:                               /home/ojas/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      setup  0.42  8.96 Source u_hart.u_decode.register_file.registers_out_wires[28]_TRELLIS_FF_Q_7.LSR
+Info: 0.42 ns logic, 8.53 ns routing
+>>>>>>> origin
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$i_clk$TRELLIS_IO_IN' -> '<async>':
 Info:       type curr  total name
 Info:   clk-to-q  0.52  0.52 Source o_obs_TRELLIS_FF_Q.Q
+<<<<<<< HEAD
 Info:    routing  2.55  3.08 Net o_obs$TRELLIS_IO_OUT (34,24) -> (0,23)
 Info:                          Sink o_obs$tr_io.I
 Info:                          Defined in:
@@ -452,11 +707,24 @@ Info: Max frequency for clock '$glbnet$i_clk$TRELLIS_IO_IN': 55.07 MHz (PASS at 
 
 Info: Max delay <async>                             -> posedge $glbnet$i_clk$TRELLIS_IO_IN: 8.43 ns
 Info: Max delay posedge $glbnet$i_clk$TRELLIS_IO_IN -> <async>                            : 3.08 ns
+=======
+Info:    routing  3.54  4.06 Net o_obs$TRELLIS_IO_OUT (74,38) -> (60,0)
+Info:                          Sink o_obs$tr_io.I
+Info:                          Defined in:
+Info:                               rtl/hart_wrap.v:5.17-5.22
+Info: 0.52 ns logic, 3.54 ns routing
+
+Info: Max frequency for clock '$glbnet$i_clk$TRELLIS_IO_IN': 53.24 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                             -> posedge $glbnet$i_clk$TRELLIS_IO_IN: 8.96 ns
+Info: Max delay posedge $glbnet$i_clk$TRELLIS_IO_IN -> <async>                            : 4.06 ns
+>>>>>>> origin
 
 Info: Slack histogram:
 Info:  legend: times are in ps
 Info:          * represents 33 endpoint(s)
 Info:          + represents [1,33) endpoint(s)
+<<<<<<< HEAD
 Info: [ 65175,  66036) |*+
 Info: [ 66036,  66897) |*****+
 Info: [ 66897,  67758) |**+
@@ -477,5 +745,27 @@ Info: [ 78951,  79812) |********************************************************
 Info: [ 79812,  80673) |***********************************************+
 Info: [ 80673,  81534) |***************************+
 Info: [ 81534,  82395) |**************+
+=======
+Info: [ 64551,  65443) |+
+Info: [ 65443,  66335) |*+
+Info: [ 66335,  67227) |******+
+Info: [ 67227,  68119) |*************************+
+Info: [ 68119,  69011) |*******************+
+Info: [ 69011,  69903) |*******+
+Info: [ 69903,  70795) |*****+
+Info: [ 70795,  71687) |**+
+Info: [ 71687,  72579) |************+
+Info: [ 72579,  73471) |*******+
+Info: [ 73471,  74363) |*+
+Info: [ 74363,  75255) |+
+Info: [ 75255,  76147) |********+
+Info: [ 76147,  77039) |************+
+Info: [ 77039,  77931) |***********************+
+Info: [ 77931,  78823) |*****************************************************+
+Info: [ 78823,  79715) |************************************************************ 
+Info: [ 79715,  80607) |***************************************+
+Info: [ 80607,  81499) |*************************+
+Info: [ 81499,  82391) |********************+
+>>>>>>> origin
 
 Info: Program finished normally.
