@@ -95,8 +95,6 @@ module cache_i (
     reg [1:0] valid [DEPTH - 1:0]; // valid bits for each way in each set, bit 0 for way 0, bit 1 for way 1 per set
     reg       lru   [DEPTH - 1:0];
 
-    // Fill in your implementation here.
-
     // Bit splice the address into tag, set index, and offset.
     wire [T - 1:0] tag;
     wire [S - 1:0] set;
@@ -122,7 +120,6 @@ module cache_i (
     reg o_busy_reg;
     reg load_word;
 
-    reg load_tag;
     reg update_lru_hit;
     reg update_lru_miss;
 
@@ -140,30 +137,26 @@ module cache_i (
                     if (update_lru_hit)
                         lru[i] <= hit0 ? 1'b1 : 1'b0;
 
-                    if (update_lru_miss) begin // After a miss has been resolved and all the data
-                                               // has been entered into the cache line, we mark
-                                               // the corresponding cache line as valid.
+                    if (update_lru_miss) begin 
+                        // Update LRU on a miss: flip the LRU bit and mark the way that was just filled as valid.
                         lru[i] <= ~lru[i];
                         valid[i][lru[i]] <= 1'b1;
                     end
-
-                    if (load_tag) // you're writing into the least recently used set, but you don't
-                                  // want to mark it as valid until all the data has been loaded into the cache line
-                        valid[i][lru[i]] <= 1'b0;
                 end
             end
         end
     endgenerate
 
     always @(posedge i_clk) begin
-        if (load_tag) begin
+        // Tag written at fill completion.
+        if (update_lru_miss) begin
             if (lru[set]) begin
                 tags1[set] <= tag;
             end else begin
                 tags0[set] <= tag;
             end
         end
-        
+
         if (load_word) begin
             if (lru[set]) datas1[set][rec_cnt] <= i_mem_rdata;
             else          datas0[set][rec_cnt] <= i_mem_rdata;
@@ -211,8 +204,8 @@ module cache_i (
     end
 
     // State Machine for cache controller
-    localparam IDLE = 2'b0;
-    localparam LOAD_CACHE = 2'b1;
+    localparam IDLE = 1'b0;
+    localparam LOAD_CACHE = 1'b1;
 
     reg state, next_state;
 
@@ -225,7 +218,7 @@ module cache_i (
         end
     end
 
-    
+
     // State Transition Logic
     always @(*) begin
         next_state = state;
@@ -235,14 +228,13 @@ module cache_i (
         update_lru_hit = 1'b0;
         update_lru_miss = 1'b0;
         load_word = 1'b0;
-        load_tag = 1'b0;
         o_mem_ren_reg = 1'b0;
         o_busy_reg = 1'b1;
 
         case (state)
 
             IDLE: begin
-                o_busy_reg = 1'b0;  
+                o_busy_reg = 1'b0;
                 case (1'b1)
 
                     // Load hit: update LRU and return data immediately
@@ -251,18 +243,16 @@ module cache_i (
                         next_state = IDLE;
                     end
 
-                    // Load Miss when memory is ready: Start loading the cache
+                    // Load Miss when memory is ready: Start loading the cache.
                     (!hit && i_mem_ready && i_req_ren): begin
                         o_mem_ren_reg = 1'b1;
                         inc_send_cnt = 1'b1;
-                        load_tag = 1'b1;
                         o_busy_reg = 1'b1;
                         next_state = LOAD_CACHE;
                     end
 
-                    // Load Miss when memory is not ready: Wait to load cache till memory is ready
+                    // Load Miss when memory is not ready: Wait to load cache till memory is ready.
                     (!hit && !i_mem_ready && i_req_ren): begin
-                        load_tag = 1'b1;
                         o_busy_reg = 1'b1;
                         next_state = LOAD_CACHE;
                     end
@@ -278,6 +268,7 @@ module cache_i (
 
                 case (1'b1)
 
+                    // Last word received: write data word, tag, and valid on this edge.
                     (i_mem_valid && (rec_cnt == 2'b11)): begin
                         rst_cnt = 1'b1;
                         load_word = 1'b1;
@@ -320,8 +311,6 @@ module cache_i (
         endcase
     end
 
-
 endmodule
 
 `default_nettype wire
-                               
