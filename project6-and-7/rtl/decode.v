@@ -18,6 +18,10 @@ module decode(
     output [31:0] read_data_2,
     output [31:0] o_immediate,
 
+    // Branch Prediction Stuff
+    input prediction,
+    output mispredicted,
+
     // From Writeback
     input reg_writeback,
     input [31:0] write_data,
@@ -101,10 +105,38 @@ module decode(
     assign ID_EX_rs2 = instruction[24:20];
 
     // ID-RESOLVE STUFF
+    wire lt, eq;
+
+    wire neg, lt_or_eq, unsigned_or_signed;
+    assign neg = funct3[0]; // eq vs neq, lt vs ge, ltu vs geu
+    assign lt_or_eq = funct3[2]; // eq (if 0) vs (one of the lt) (if 1)
+    assign unsigned_or_signed = funct3[1]; // unsigned (if 1) vs signed (if 0)
+
+    // Forwarding stuff
+    wire [31:0] branch_data_1;
+    wire [31:0] branch_data_2;
+
+    assign branch_data_1 = read_data_1;
+    assign branch_data_2 = read_data_2;
+
+    wire data1_less_than_data2;
+    assign data1_less_than_data2 = (branch_data_1 < branch_data_2);
+
+    assign lt = (unsigned_or_signed) ? data1_less_than_data2 :
+                (branch_data_1[31] != branch_data_2[31]) ? branch_data_1[31] : 
+                data1_less_than_data2;
+    assign eq = (branch_data_1 == branch_data_2);
+
+    wire taken;
+    assign taken = JALsel | 
+                   JALRsel | 
+                   (Branch & (neg ^ ((lt_or_eq) ? lt : eq)) );
 
 
-    read_data_1;
-    read_data_2;
+    assign mispredicted  = (JALRsel || JALsel || Branch) && (prediction != taken);
+
+
+    // NEED EX TO ID forwarding
 
 
 endmodule
