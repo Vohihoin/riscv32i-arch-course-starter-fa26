@@ -151,7 +151,7 @@ module decode(
 
 
     // If this instruction is being flushed, we don't let
-    assign mispredicted  = ~i_flush && (JALRsel || JALsel || Branch) && (prediction != taken);
+    assign mispredicted  = ~IF_ID_stall && ~i_flush && (JALRsel || JALsel || Branch) && (prediction != taken);
     assign was_predicted =  ~IF_ID_stall && ~i_flush && Branch;
     assign decode_branch_jalr = ~i_flush && (Branch || JALRsel); // This signal is used to activate a stall
                                                 // if what is in the execute stage is writing to 
