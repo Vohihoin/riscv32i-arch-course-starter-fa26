@@ -28,11 +28,11 @@ module execute (
 
     // Branch Prediction Signals
     input  wire        prediction,
-    output wire        was_predicted,
-    output wire        mispredicted,
+    // output wire        was_predicted,
+    // output wire        mispredicted,
 
     // Outputs
-    output wire [31:0] o_target_address,
+    // output wire [31:0] o_target_address,
     output wire [31:0] o_pc,
     output wire        o_MemRead,
     output wire [1:0]  o_DataSel,
@@ -46,6 +46,10 @@ module execute (
     output wire [2:0]  o_funct3,
     output wire [4:0]  o_rd
 );
+    
+    wire [31:0] o_target_address;
+    wire        was_predicted;
+    wire        mispredicted;
 
     wire       sub;
     wire       o_unsigned;

@@ -34,7 +34,8 @@ module fhu (
     input  wire EX_MEM_MemRead, 
     output wire E2ID_Fwd_a,
     output wire E2ID_Fwd_b,
-    input  wire i_decode_branch_jal_jalr
+    input  wire i_decode_branch_jalr,
+    input  wire ID_EX_RegWrite
 );
 
     // Hazard Detection Unit
@@ -47,16 +48,21 @@ module fhu (
 
     // New Stall
     wire branch_load_stall;
-    assign branch_load_stall = i_decode_branch_jal_jalr 
+    assign branch_load_stall = i_decode_branch_jalr 
                                && EX_MEM_MemRead && (EX_MEM_rd != 5'b0) 
                                && ((reg_read[0] && (EX_MEM_rd == i_decode_rs1)) 
                                || (reg_read[1] && (EX_MEM_rd == i_decode_rs2)));
     
-    assign branch_execute_stall;
-    assign branch_execute_stall;
+    wire branch_execute_stall;
+    assign branch_execute_stall = i_decode_branch_jalr
+                                  && ID_EX_RegWrite && (ID_EX_rd != 5'b0)
+                                  && ((reg_read[0] && (ID_EX_rd == i_decode_rs1)) 
+                                  || (reg_read[1] && (ID_EX_rd == i_decode_rs2)));
 
-    assign IF_ID_stall = branch_load_stall && (ID_EX_MemRead && (ID_EX_rd != 5'd0) &&
-               (((ID_EX_rd == rs1) && reg_read[0]) || ((ID_EX_rd == rs2) && reg_read[1]))) || dmtc_stall;
+
+    assign IF_ID_stall = branch_load_stall || (ID_EX_MemRead && (ID_EX_rd != 5'd0) &&
+               (((ID_EX_rd == rs1) && reg_read[0]) || ((ID_EX_rd == rs2) && reg_read[1]))) || dmtc_stall ||
+                branch_execute_stall;
     assign IF_ID_flush = branch_flush || flush_invalid;
 
     assign ID_EX_stall = dmtc_stall;
