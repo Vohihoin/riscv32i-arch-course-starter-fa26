@@ -100,11 +100,5 @@ module decode(
     assign ID_EX_rs1 = instruction[19:15];
     assign ID_EX_rs2 = instruction[24:20];
 
-    // ID-RESOLVE STUFF
-
-
-    read_data_1;
-    read_data_2;
-
 
 endmodule
