@@ -98,10 +98,10 @@ module cache_d (
     // Fill in your implementation here.
 
 
-// Set the cacheable RAM bounds before enabling speculative memory reads.
-    localparam ENABLE_PREFETCH = 1'b0;
+    // Set the cacheable RAM bounds before enabling speculative memory reads.
+    localparam ENABLE_PREFETCH = 1'b1;
     localparam [31:0] PREFETCH_MIN_ADDR = 32'h00000000;
-    localparam [31:0] PREFETCH_MAX_ADDR = 32'hFFFFFFFF;
+    localparam [31:0] PREFETCH_MAX_ADDR = 32'h0000FFFF;
 
     // Bit splice the address into tag, set index, and offset.
     wire [T - 1:0] tag;
@@ -197,9 +197,9 @@ module cache_d (
 
     wire [31:0] prefetcher_addr;
     wire prefetcher_valid;
-    wire [1:0] prefetcher_chance;
+    wire prefetcher_chance;
 
-    addr_prediction u_addr_prediction (
+    addr_prediction #(.LINE_LOOKAHEAD(1'b1)) u_addr_prediction (
         .i_clk(i_clk),
         .i_rst(i_rst),
         .mem_addr(i_req_addr),
