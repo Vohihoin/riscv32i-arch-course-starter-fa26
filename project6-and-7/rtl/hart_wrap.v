@@ -15,9 +15,6 @@ module hart_wrap (
     wire [31:0] o_retire_inst, o_retire_rs1_rdata, o_retire_rs2_rdata;
     wire [31:0] o_retire_rd_wdata, o_retire_pc, o_retire_next_pc;
     wire [4:0]  o_retire_rs1_raddr, o_retire_rs2_raddr, o_retire_rd_waddr;
-    wire [31:0] o_retire_dmem_addr, o_retire_dmem_rdata, o_retire_dmem_wdata;
-    wire [3:0]  o_retire_dmem_mask;
-    wire        o_retire_dmem_ren, o_retire_dmem_wen;
 
     hart u_hart (
         .i_clk              (i_clk),
@@ -46,13 +43,7 @@ module hart_wrap (
         .o_retire_rd_waddr  (o_retire_rd_waddr),
         .o_retire_rd_wdata  (o_retire_rd_wdata),
         .o_retire_pc        (o_retire_pc),
-        .o_retire_next_pc   (o_retire_next_pc),
-        .o_retire_dmem_mask (o_retire_dmem_mask),
-        .o_retire_dmem_ren  (o_retire_dmem_ren),
-        .o_retire_dmem_wen  (o_retire_dmem_wen),
-        .o_retire_dmem_rdata(o_retire_dmem_rdata),
-        .o_retire_dmem_wdata(o_retire_dmem_wdata),
-        .o_retire_dmem_addr(o_retire_dmem_addr)
+        .o_retire_next_pc   (o_retire_next_pc)
     );
 
     // XOR-reduce outputs into 1 registered pin so nothing is pruned
@@ -61,7 +52,6 @@ module hart_wrap (
                    o_dmem_wdata, o_dmem_mask, o_retire_valid, o_retire_inst,
                    o_retire_trap, o_retire_halt, o_retire_rs1_raddr, o_retire_rs2_raddr,
                    o_retire_rs1_rdata, o_retire_rs2_rdata, o_retire_rd_waddr,
-                   o_retire_rd_wdata, o_retire_pc, o_retire_next_pc, o_retire_dmem_mask,
-                   o_retire_dmem_ren, o_retire_dmem_wen, o_retire_dmem_rdata, o_dmem_addr, o_retire_dmem_wdata};
+                   o_retire_rd_wdata, o_retire_pc, o_retire_next_pc};
     end
 endmodule
