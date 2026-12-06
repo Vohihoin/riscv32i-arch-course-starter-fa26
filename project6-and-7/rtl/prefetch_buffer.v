@@ -15,7 +15,6 @@ module prefetch_buffer (
 
         if (i_rst) begin
 
-            buffer_addr  <= 32'b0;
             buffer_valid <= 1'b0;
 
         end else begin

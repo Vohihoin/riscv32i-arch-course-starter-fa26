@@ -197,7 +197,7 @@ module cache_d (
 
     wire [31:0] prefetcher_addr;
     wire prefetcher_valid;
-    wire [1:0] prefetcher_chance;
+    wire prefetcher_chance;
 
     addr_prediction u_addr_prediction (
         .i_clk(i_clk),
