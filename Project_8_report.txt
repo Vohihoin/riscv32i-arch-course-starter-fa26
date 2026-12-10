@@ -1,0 +1,71 @@
+ECE 552 Project 8: Extra Credit Optimizations
+
+
+The metrics before our optimizations:
+CPI: 1.8027
+fmax: 52.5
+Area: 0.8138
+
+
+
+1. Separate Read-Only Instruction Cache and Read/Write Data Cache: 
+
+Our processor instantiated the same cache module for both imem and dmem. Since imem is read-only, the instruction cache contains unused write logic that can be removed to optimize the processor.
+
+We refactored our cache design into two specialized modules:
+1) dcache: Retains full read/write functionality for data memory.
+2) icache: A streamlined, read-only cache module for instruction memory. 
+
+While we expected our CPI to remain the same, our critical path currently runs through the cache in the fetch stage. Because of this, specializing icache improved our Fmax and slightly reduced area.
+
+Metrics after Optimization:
+CPI: 1.8027
+fmax: 58.29
+Area: 0.8112
+
+
+2. Branch History Table:
+
+To improve processor performance and reduce control hazards, our team implemented a dynamic branch predictor using a BHT. The purpose of the BHT is to predict whether a conditional branch will be taken or not taken before its actual outcome is determined in the execution stage, reducing unnecessary pipeline flushes and wasted clock cycles.
+
+The BHT uses a two-bit saturating counter for each entry, indexed using selected bits of the program counter (PC).
+00 Strongly Not Taken
+01 Weakly Not Taken
+10 Weakly Taken
+11 Strongly Taken
+
+The BHT was integrated into the instruction fetch stage, allowing the processor to select either the predicted branch target address or the next sequential instruction address (PC + 4). The prediction is propagated through the IF/ID and ID/EX pipeline registers so that it can be compared against the resolved branch outcome in the execution stage.
+
+Overall, this optimization significantly improved our CPI by reducing the number of branch mispredictions and unnecessary pipeline flushes. However, the additional hardware required to store branch history, generate predictions, and handle mispredictions introduces a trade-off between CPI, area, and Fmax and resulted in a decreased fmax, and a slightly higher area.
+
+Metrics after Optimization:
+CPI: 1.5535
+fmax: 50.8
+Area: 0.8141
+
+
+3. Dynamic Stride-Based Cache Prefetcher
+
+To reduce data cache misses, our team implemented a dynamic stride-based cache prefetcher. The purpose of this optimization is to identify recurring memory access patterns and fetch data into the cache before the processor explicitly requests it.
+
+The implementation consists of two modules:
+1) Address Predictor (addr_prediction.v): Tracks previous memory addresses and calculates the difference between consecutive load addresses. When a consistent stride is detected,      the next memory address is predicted by adding the learned stride to the current address.
+2) Prefetch Buffer (prefetch_buffer.v): Temporarily stores the predicted address and forwards it to the data cache.
+
+The prefetcher was integrated into the data cache controller to initiate speculative memory requests when the cache is idle, while prioritizing normal processor requests. The controller also checks whether the predicted address is already present in the cache to avoid unnecessary memory accesses.
+
+Although the dynamic stride-based prefetcher did not improve CPI, enabling it resulted in a higher Fmax. Therefore, despite maintaining the same CPI, the resulting design supports a higher operating frequency with minimal additional area.
+
+Metrics after Optimization:
+CPI: 1.5535
+fmax: 56.37
+Area: 0.8153
+
+
+
+
+
+
+
+
+
